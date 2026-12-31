@@ -21,14 +21,15 @@ Agent Lab is a small, configurable AI-agent workbench. The UI is a single HTML f
 
 This is an initial deployable foundation, not a hosted multi-tenant SaaS: the admin bearer token is shared by operators, and public comments do not yet have accounts, moderation, or rate limiting. Do not expose the admin token. Add an authentication/abuse-control layer before opening a public production deployment.
 
-## Deploy to Cloudflare (visual setup)
+## Deploy to Cloudflare from a phone
 
-1. Select **Deploy to Cloudflare** above and sign in to Cloudflare. Cloudflare opens the repository deployment flow; review the requested resources and start the deployment.
-2. In the Cloudflare dashboard, create a D1 database named `agent-lab-db` and bind it to the Worker as `DB`. Set its database ID in the deployment configuration. In GitHub **Settings → Secrets and variables → Actions**, add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, then run **Deploy Agent Lab** from **Actions** to apply all D1 migrations and deploy. This keeps Wrangler migration history consistent; do not apply migration SQL manually in the D1 console.
-3. In **Workers & Pages → your Worker → Settings → Variables and Secrets**, add `ADMIN_TOKEN` and `PROVIDER_ENCRYPTION_KEY` as secrets. Use a long, randomly generated value for each. Set `PROVIDER_HOST_ALLOWLIST` and `MCP_HOST_ALLOWLIST` as variables to exact trusted hostnames, separated by commas.
-4. Open the deployed Worker URL and use the panel to connect providers, add models, and create agents. Provider API keys are encrypted by the Worker before they are stored in D1; they are not returned to the browser or stored in source files.
+1. Select **Deploy to Cloudflare** above and sign in. The public repository opens in Cloudflare's browser-based deployment flow. Deploy the Worker and note its URL. The first deployment serves the app; the API stays in setup mode until D1 is configured.
+2. In the Cloudflare dashboard, create a D1 database named `agent-lab-db` and copy its database ID. Do not bind it manually.
+3. In GitHub **Settings → Secrets and variables → Actions**, add the repository secrets `D1_DATABASE_ID`, `CLOUDFLARE_API_TOKEN`, and `CLOUDFLARE_ACCOUNT_ID`. Create a Cloudflare API token with Workers Scripts Edit and D1 Edit access. The workflow adds the D1 binding, applies all migrations, and deploys the Worker. Do not apply migration SQL manually.
+4. In **Workers & Pages → agent-lab → Settings → Variables and Secrets**, add `ADMIN_TOKEN` and `PROVIDER_ENCRYPTION_KEY` as secrets. Set `PROVIDER_HOST_ALLOWLIST` and `MCP_HOST_ALLOWLIST` to comma-separated trusted hostnames.
+5. In GitHub **Actions → Deploy Agent Lab → Run workflow**, run the deployment. Open the Worker URL and use the visual panel to connect providers, choose models, add existing MCP servers, and create agents.
 
-The Cloudflare button opens the visual deployment flow; account authorization and initial D1 setup still require confirmation. GitHub Actions applies D1 migrations and deploys the Worker after its two Cloudflare secrets are configured. No terminal is needed for the documented setup. The in-app Deploy button dispatches that same workflow.
+This flow uses only Cloudflare and GitHub websites; no terminal or computer is required. The in-app Deploy button is optional and needs its own GitHub Actions token configuration.
 
 The UI locale selector loads `public/locales/<language>.json`; add a locale file and translations there to extend the language list.
 

@@ -91,9 +91,13 @@
     const translated = locale.translations[text];
     if (translated && text) {
       const start = record.source.match(/^\s*/)[0], end = record.source.match(/\s*$/)[0];
-      node.data = `${start}${translated}${end}`;
-    } else node.data = record.source;
-    record.last = node.data;
+      const value = `${start}${translated}${end}`;
+      if (node.data !== value) node.data = value;
+      record.last = value;
+    } else {
+      if (node.data !== record.source) node.data = record.source;
+      record.last = record.source;
+    }
     translationRecords.set(node, record);
   }
   function applyAttributeTranslation(element) {

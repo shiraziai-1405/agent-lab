@@ -429,6 +429,9 @@ async function route(request, env) {
   const method = request.method;
 
   if (path === "/api/health" && method === "GET") return json({ ok: true, service: "agent-lab" });
+  if (path.startsWith("/api/") && !env.DB) {
+    return json({ error: "Database setup is not complete. Follow the mobile setup steps in README.fa.md." }, 503);
+  }
   if (path === "/api/telegram/webhook" && method === "POST") return handleTelegram(request, env);
 
   if (path === "/api/deploy" && method === "POST") {
@@ -744,6 +747,7 @@ async function route(request, env) {
 }
 
 async function scheduled(controller, env, ctx) {
+  if (!env.DB) return;
   await env.DB.prepare("DELETE FROM response_cache WHERE expires_at <= ?").bind(now()).run();
   const due = await env.DB.prepare(
     "SELECT id, agent_id, input, interval_minutes FROM schedules WHERE enabled = 1 AND next_run_at <= ? ORDER BY next_run_at LIMIT 20",
