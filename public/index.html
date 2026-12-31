@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>Agent Lab | آزمایشگاه ایجنت</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1020;--panel:#131b2d;--panel2:#182238;--line:#28344b;--text:#e5eaf3;--muted:#9aa8be;--accent:#8b9cff;--green:#43d6a0;--red:#ff7f8e}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -15%,#28345a 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:9px 14px;color:var(--text);background:var(--panel2)}button:hover{border-color:var(--accent)}button.primary{background:#5b69d6;border-color:#7885f0;color:white}button.warn{color:#ffb2bc}input,textarea,select{width:100%;border:1px solid var(--line);border-radius:9px;background:#0d1526;color:var(--text);padding:10px 12px;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--accent)}textarea{min-height:130px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;direction:ltr;text-align:left}label{display:block;color:var(--muted);font-size:13px;margin:12px 0 5px}a{color:#aab8ff}.shell{max-width:1440px;margin:auto;padding:28px}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:14px}.mark{width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,#9aa6ff,#5a67d8);display:grid;place-items:center;color:#0d1430;font-size:24px;font-weight:900}.brand h1{font-size:22px;margin:0}.brand p{margin:0;color:var(--muted);font-size:13px}.top-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.token{width:min(270px,48vw)}.nav{display:flex;gap:8px;overflow:auto;padding-bottom:5px;margin-bottom:20px}.nav button{white-space:nowrap}.layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,.75fr);gap:18px}.stack{display:grid;gap:18px;align-content:start}.card{background:linear-gradient(160deg,rgba(24,34,56,.97),rgba(17,26,44,.96));border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 12px 40px #0002}.card h2{font-size:17px;margin:0 0 5px}.sub{color:var(--muted);font-size:13px;margin:0 0 14px}.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}.row .fit{flex:0 0 auto}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.toolbar .spacer{flex:1}.item{padding:12px 0;border-top:1px solid var(--line)}.item:first-child{border-top:0}.item-title{display:flex;align-items:center;gap:8px;justify-content:space-between}.item p{color:var(--muted);font-size:13px;margin:4px 0}.badge{border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--muted);font-size:11px}.badge.public,.ok{color:var(--green)}.bad{color:var(--red)}.notice{padding:10px 12px;border:1px solid #786838;background:#3a321d;color:#f5dc8e;border-radius:10px;font-size:13px}.empty{color:var(--muted);padding:18px 4px}.drop{border:1px dashed #53627d;border-radius:12px;padding:16px;text-align:center;color:var(--muted);cursor:pointer}.drop.over{border-color:var(--accent);background:#232d49}.hidden{display:none!important}.status{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted);font-size:13px}.output{min-height:80px;max-height:300px;overflow:auto;background:#0b1220;border:1px solid var(--line);border-radius:9px;padding:12px;direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}.preview{width:100%;height:330px;background:white;border:1px solid var(--line);border-radius:9px}.sample{border-top:1px solid var(--line);padding:12px 0}.sample-actions{display:flex;gap:7px}.comment{border-top:1px solid var(--line);padding:10px 0}.comment p{margin:3px 0}.fine{font-size:12px;color:var(--muted)}.danger{color:#ffb2bc}.footer{color:var(--muted);font-size:12px;margin:24px 0 4px}.toast{position:fixed;bottom:22px;left:22px;max-width:420px;padding:12px 16px;background:#202c43;border:1px solid #53627d;border-radius:11px;box-shadow:0 8px 30px #0008;z-index:5}.toast.error{border-color:#873f4a;color:#ffc1c8}
+    @media(max-width:850px){.shell{padding:16px}.layout{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.token{width:100%}}@media(max-width:480px){.grid2{grid-template-columns:1fr}.row{align-items:stretch;flex-direction:column}.row .fit{width:100%}}
+  </style>
+</head>
+<body>
+<main class="shell">
+  <header class="top">
+    <div class="brand"><div class="mark">A</div><div><h1>Agent Lab</h1><p>آزمایشگاه ساخت و اجرای ایجنت و ورک‌فلو</p></div></div>
+    <div class="top-right"><input id="adminToken" class="token" type="password" autocomplete="off" placeholder="توکن مدیریت (ADMIN_TOKEN)"><button id="saveToken">اتصال</button><span id="connection" class="fine">عمومی</span></div>
+  </header>
+  <nav class="nav" aria-label="بخش‌ها">
+    <button data-target="workspace">فضای کار</button><button data-target="providers">Providerها</button><button data-target="agents">ایجنت‌ها</button><button data-target="community">انتشار و جامعه</button><button data-target="history">اجراها</button>
+  </nav>
+  <div class="layout">
+    <section class="stack">
+      <article class="card" id="workspace">
+        <h2>تعریف و اجرای ایجنت</h2><p class="sub">فایل JSON، YAML یا Markdown را بکشید و رها کنید، یا تعریف را در ویرایشگر قرار دهید.</p>
+        <div id="dropZone" class="drop">فایل تعریف را اینجا رها کنید یا برای انتخاب کلیک کنید<input id="fileInput" type="file" accept=".json,.yaml,.yml,.md,.markdown,text/*" class="hidden"></div>
+        <div class="grid2"><div><label for="agentName">نام</label><input id="agentName" placeholder="نام قابل‌نمایش"></div><div><label for="agentKind">نوع</label><select id="agentKind"><option value="agent">ایجنت</option><option value="workflow">ورک‌فلو ترتیبی</option></select></div></div>
+        <div class="grid2"><div><label for="agentVisibility">دسترسی</label><select id="agentVisibility"><option value="private">خصوصی</option><option value="public">انتشار عمومی</option></select></div><div><label for="sourceFormat">قالب تعریف</label><select id="sourceFormat"><option value="json">JSON</option><option value="yaml">YAML</option><option value="md">Markdown</option></select></div></div>
+        <label for="definition">تعریف ایجنت / ورک‌فلو</label><textarea id="definition" spellcheck="false" placeholder='{"name":"...","providerId":"...","prompt":"... {{input}} ...","outputFormat":"html"}'></textarea>
+        <div class="toolbar" style="margin-top:12px"><button id="saveAgent" class="primary">ذخیره تعریف</button><span class="fine">secret در این فرم وارد نمی‌شود؛ فقط نام binding امن</span></div>
+        <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+        <div class="grid2"><div><label for="selectedAgent">ایجنت</label><select id="selectedAgent"></select></div><div><label for="runInput">ورودی اجرا</label><input id="runInput" placeholder="درخواست یا ورودی"></div></div>
+        <div class="toolbar" style="margin-top:12px"><button id="runAgent" class="primary">اجرای ایجنت</button><button id="scheduleAgent">زمان‌بندی</button><span id="runStatus" class="status"></span></div>
+      </article>
+      <article class="card" id="providers">
+        <h2>Providerهای مدل</h2><p class="sub">اتصال OpenAI-compatible. URL فقط در صورت HTTPS و تطبیق دقیق با allowlist سرور پذیرفته می‌شود.</p>
+        <form id="providerForm">
+          <div class="grid2"><div><label for="providerName">نام</label><input id="providerName" required placeholder="نام سرویس"></div><div><label for="providerModel">مدل</label><input id="providerModel" required placeholder="شناسه مدل"></div></div>
+          <label for="providerUrl">Base URL</label><input id="providerUrl" required type="url" placeholder="https://host.example/v1">
+          <label for="secretBinding">نام Cloudflare secret binding</label><input id="secretBinding" required pattern="[A-Z][A-Z0-9_]{1,63}" placeholder="MY_PROVIDER_KEY">
+          <p class="fine">مقدار کلید را اینجا وارد نکنید. آن را با <code>wrangler secret put نام_BINDING</code> ثبت کنید.</p>
+          <button class="primary" type="submit">افزودن Provider</button>
+        </form><div id="providerList" class="fine" style="margin-top:14px"></div>
+      </article>
+      <article class="card" id="agents"><h2>ایجنت‌های من</h2><p class="sub">تعریف‌ها در D1 ذخیره می‌شوند؛ انتشار عمومی برای نمایش در فهرست جامعه است.</p><div id="agentList"></div></article>
+      <article class="card" id="history"><h2>خروجی و گزارش اجرا</h2><p class="sub">خروجی HTML را می‌توان امن پیش‌نمایش کرد، دانلود کرد یا به‌عنوان نمونهٔ عمومی منتشر کرد.</p>
+        <div class="toolbar"><button id="downloadOutput">دانلود HTML</button><button id="publishOutput">انتشار نمونه</button><span id="outputLabel" class="fine"></span></div>
+        <label>خروجی</label><pre id="output" class="output">هنوز اجرایی انتخاب نشده است.</pre>
+        <label>پیش‌نمایش sandbox</label><iframe id="preview" class="preview" sandbox="" title="پیش‌نمایش خروجی"></iframe>
+        <label>لاگ / خطا</label><pre id="logs" class="output">—</pre>
+        <div id="runList" style="margin-top:14px"></div>
+      </article>
+    </section>
+    <aside class="stack">
+      <article class="card" id="community"><h2>فهرست عمومی و نمونه‌ها</h2><p class="sub">ایجنت‌های منتشرشده، لینک تبلیغاتی و نظرهای کاربران.</p><div id="publicAgents"></div><h3 style="font-size:15px;margin-top:18px">نمونه خروجی HTML</h3><div id="samples"></div></article>
+      <article class="card"><h2>تنظیمات اتصال</h2><p class="sub">توکن مدیریت فقط در همین مرورگر و به‌صورت session نگهداری می‌شود.</p><div class="notice">برای جلوگیری از افشای کلیدها، API key ارائه‌دهنده و توکن ربات هرگز به مرورگر فرستاده نمی‌شوند. استقرار عمومی بدون افزودن احراز هویت کاربران و محدودسازی نظرات توصیه نمی‌شود.</div><div id="notice" class="status" style="margin-top:12px"></div></article>
+    </aside>
+  </div>
+  <p class="footer">Agent Lab · تنظیمات Provider و اجرای ایجنت در Worker انجام می‌شود؛ مرورگر فقط رابط کاربری است.</p>
+</main>
+<div id="toast" class="toast hidden" role="status"></div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const state = { token: sessionStorage.getItem("agentLabToken") || "", agents: [], providers: [], runs: [], selectedRun: null };
+  const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const toast = (message, error = false) => { const el = $("toast"); el.textContent = message; el.className = `toast${error ? " error" : ""}`; setTimeout(() => el.classList.add("hidden"), 3600); };
+  async function api(path, options = {}, admin = false) {
+    const headers = { "content-type": "application/json", ...(options.headers || {}) };
+    if (admin && state.token) headers.authorization = `Bearer ${state.token}`;
+    const response = await fetch(path, { ...options, headers });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || `HTTP ${response.status}`);
+    return data;
+  }
+  function parseScalar(value) {
+    const text = value.trim();
+    if ((text.startsWith('"') && text.endsWith('"')) || (text.startsWith("'") && text.endsWith("'"))) return text.slice(1, -1);
+    if (text === "true") return true;
+    if (text === "false") return false;
+    if (text === "null") return null;
+    if (/^-?\d+(\.\d+)?$/.test(text)) return Number(text);
+    return text.replace(/\s+#.*$/, "").trim();
+  }
+  function parseYaml(text) {
+    const lines = text.replace(/\r/g, "").split("\n"), result = {}, steps = [];
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+      if (!line.trim() || /^\s*#/.test(line)) continue;
+      if (/^\s*steps:\s*$/.test(line)) {
+        while (i + 1 < lines.length && /^\s+-\s+/.test(lines[i + 1])) {
+          const item = {};
+          i++;
+          let current = lines[i].replace(/^\s+-\s*/, "");
+          let match = current.match(/^([A-Za-z][\w-]*):\s*(.*)$/);
+          if (match) item[match[1]] = parseScalar(match[2]);
+          while (i + 1 < lines.length && /^\s{4,}\S/.test(lines[i + 1])) {
+            i++;
+            const nested = lines[i].match(/^\s+([A-Za-z][\w-]*):\s*(.*)$/);
+            if (!nested) continue;
+            if (nested[2] === "|" || nested[2] === ">") {
+              const chunks = [];
+              while (i + 1 < lines.length && /^\s{6,}/.test(lines[i + 1])) chunks.push(lines[++i].replace(/^\s{6}/, ""));
+              item[nested[1]] = chunks.join(nested[2] === ">" ? " " : "\n");
+            } else item[nested[1]] = parseScalar(nested[2]);
+          }
+          steps.push(item);
+        }
+        result.steps = steps;
+        continue;
+      }
+      const match = line.match(/^([A-Za-z][\w-]*):\s*(.*)$/);
+      if (!match) throw new Error(`YAML در خط ${i + 1} پشتیبانی نمی‌شود.`);
+      const [, key, value] = match;
+      if (value === "|" || value === ">") {
+        const chunks = [];
+        while (i + 1 < lines.length && /^\s{2,}/.test(lines[i + 1])) chunks.push(lines[++i].replace(/^\s{2}/, ""));
+        result[key] = chunks.join(value === ">" ? " " : "\n");
+      } else result[key] = parseScalar(value);
+    }
+    return result;
+  }
+  function parseDefinition(raw, format) {
+    if (format === "json" || /^\s*(?:\{|\[)/.test(raw)) return JSON.parse(raw);
+    if (format === "md") {
+      const match = raw.match(/^---\s*\n([\s\S]*?)\n---\s*\n?([\s\S]*)$/);
+      if (match) {
+        const def = parseYaml(match[1]);
+        if (match[2].trim()) def.prompt = match[2].trim();
+        return def;
+      }
+      return { prompt: raw.trim() };
+    }
+    return parseYaml(raw);
+  }
+  function requireAdmin() {
+    if (!state.token) { toast("ابتدا توکن مدیریت را وارد و اتصال را بزنید.", true); return false; }
+    return true;
+  }
+  function renderAgentOptions() {
+    const select = $("selectedAgent");
+    const current = select.value;
+    select.innerHTML = state.agents.map((a) => `<option value="${esc(a.id)}">${esc(a.name)} · ${a.visibility === "public" ? "عمومی" : "خصوصی"}</option>`).join("");
+    if (state.agents.some((a) => a.id === current)) select.value = current;
+    if (!state.agents.length) select.innerHTML = '<option value="">تعریفی ندارید</option>';
+  }
+  function renderAgents() {
+    $("agentList").innerHTML = state.agents.length ? state.agents.map((a) => `<div class="item"><div class="item-title"><strong>${esc(a.name)}</strong><span class="badge ${a.visibility}">${a.visibility === "public" ? "عمومی" : "خصوصی"}</span></div><p>${esc(a.kind)} · ${esc(a.id)}</p><div class="toolbar"><button data-edit="${esc(a.id)}">ویرایش</button><button data-pick="${esc(a.id)}">انتخاب برای اجرا</button></div></div>`).join("") : '<div class="empty">برای افزودن تعریف، توکن مدیریت را وارد کنید.</div>';
+    renderAgentOptions();
+    $("agentList").querySelectorAll("[data-edit]").forEach((b) => b.onclick = () => {
+      const a = state.agents.find((x) => x.id === b.dataset.edit); if (!a) return;
+      $("agentName").value = a.name; $("agentKind").value = a.kind; $("agentVisibility").value = a.visibility;
+      $("sourceFormat").value = a.source_format || "json";
+      $("definition").value = a.source_text || JSON.stringify(a.definition, null, 2);
+      $("definition").dataset.editId = a.id; $("workspace").scrollIntoView({ behavior: "smooth" });
+    });
+    $("agentList").querySelectorAll("[data-pick]").forEach((b) => b.onclick = () => { $("selectedAgent").value = b.dataset.pick; $("workspace").scrollIntoView({ behavior: "smooth" }); });
+  }
+  function renderProviders() {
+    $("providerList").innerHTML = state.providers.length ? state.providers.map((p) => `<div class="item"><strong>${esc(p.name)}</strong><p>${esc(p.model)} · ${esc(p.base_url)}</p><p>Secret binding: <code>${esc(p.secret_binding)}</code> · ID: <code>${esc(p.id)}</code></p></div>`).join("") : "Provider ثبت نشده است.";
+  }
+  async function loadPublic() {
+    try {
+      const [agents, samples] = await Promise.all([api("/api/agents"), api("/api/samples")]);
+      $("publicAgents").innerHTML = agents.agents.length ? agents.agents.map((a) => `<div class="item"><div class="item-title"><strong>${esc(a.name)}</strong><span class="badge public">منتشرشده</span></div><p>${esc(a.kind)}</p><div class="toolbar"><button data-comments="${esc(a.id)}">نظرها / تبلیغ</button></div><div id="comments-${esc(a.id)}" class="hidden"><div class="comments"></div><form data-comment-form="${esc(a.id)}"><label>نام</label><input name="author" required maxlength="80"><label>نظر</label><input name="body" required maxlength="1000"><label>لینک تبلیغاتی (اختیاری)</label><input name="link" type="url" placeholder="https://..."><button style="margin-top:9px" type="submit">ثبت نظر</button></form></div></div>`).join("") : '<div class="empty">هنوز ایجنت عمومی منتشر نشده است.</div>';
+      $("publicAgents").querySelectorAll("[data-comments]").forEach((button) => button.onclick = async () => {
+        const id = button.dataset.comments, block = $(`comments-${id}`); block.classList.toggle("hidden");
+        if (!block.classList.contains("hidden")) {
+          const data = await api(`/api/agents/${encodeURIComponent(id)}/comments`);
+          block.querySelector(".comments").innerHTML = data.comments.length ? data.comments.map((c) => `<div class="comment"><strong>${esc(c.author)}</strong><p>${esc(c.body)}</p>${c.link ? `<a href="${esc(c.link)}" target="_blank" rel="noopener noreferrer">لینک</a>` : ""}</div>`).join("") : '<p class="fine">هنوز نظری ثبت نشده.</p>';
+        }
+      });
+      $("publicAgents").querySelectorAll("[data-comment-form]").forEach((form) => form.onsubmit = async (event) => {
+        event.preventDefault(); const values = Object.fromEntries(new FormData(form));
+        try { await api(`/api/agents/${encodeURIComponent(form.dataset.commentForm)}/comments`, { method: "POST", body: JSON.stringify(values) }); form.reset(); toast("نظر ثبت شد."); loadPublic(); }
+        catch (error) { toast(error.message, true); }
+      });
+      $("samples").innerHTML = samples.samples.length ? samples.samples.map((s) => `<div class="sample"><strong>${esc(s.agent_name)}</strong><p class="fine">${new Date(s.created_at).toLocaleString()}</p><div class="sample-actions"><button data-sample="${esc(s.id)}">نمایش HTML</button><button data-sample-download="${esc(s.id)}">دانلود</button></div><pre class="sample-content hidden" id="sample-${esc(s.id)}">${esc(s.output)}</pre></div>`).join("") : '<div class="empty">نمونه عمومی وجود ندارد.</div>';
+      $("samples").querySelectorAll("[data-sample]").forEach((button) => button.onclick = () => {
+        const sample = samples.samples.find((s) => s.id === button.dataset.sample);
+        $("output").textContent = sample.output; $("outputLabel").textContent = `نمونه عمومی · ${sample.agent_name}`;
+        $("preview").srcdoc = sample.output; $("logs").textContent = "نمونه منتشرشده";
+        $("history").scrollIntoView({ behavior: "smooth" });
+      });
+      $("samples").querySelectorAll("[data-sample-download]").forEach((button) => button.onclick = () => {
+        const sample = samples.samples.find((s) => s.id === button.dataset.sample); downloadHtml(sample.output, sample.agent_name);
+      });
+    } catch (error) { $("notice").textContent = `API عمومی در دسترس نیست: ${error.message}`; }
+  }
+  async function loadAdmin() {
+    if (!state.token) { $("connection").textContent = "عمومی"; return; }
+    try {
+      const [agents, providers, runs] = await Promise.all([api("/api/agents", {}, true), api("/api/providers", {}, true), api("/api/runs", {}, true)]);
+      state.agents = agents.agents; state.providers = providers.providers; state.runs = runs.runs;
+      renderAgents(); renderProviders(); renderRuns(); $("connection").textContent = "مدیریت متصل";
+    } catch (error) { $("connection").textContent = "توکن نامعتبر"; $("notice").textContent = error.message; }
+  }
+  function renderRuns() {
+    $("runList").innerHTML = state.runs.length ? state.runs.map((r) => {
+      const a = state.agents.find((x) => x.id === r.agent_id);
+      return `<div class="item"><div class="item-title"><strong>${esc(a?.name || r.agent_id)}</strong><span class="badge ${r.status === "completed" ? "public" : ""}">${esc(r.status)}</span></div><p>${esc(new Date(r.created_at).toLocaleString())}</p><div class="toolbar"><button data-run="${esc(r.id)}">جزئیات</button>${r.status === "completed" ? `<button data-publish-run="${esc(r.id)}">${r.published ? "لغو انتشار نمونه" : "انتشار نمونه"}</button>` : ""}</div></div>`;
+    }).join("") : '<div class="empty">اجرایی ثبت نشده است.</div>';
+    $("runList").querySelectorAll("[data-run]").forEach((button) => button.onclick = () => showRun(button.dataset.run));
+    $("runList").querySelectorAll("[data-publish-run]").forEach((button) => button.onclick = async () => {
+      try { const run = state.runs.find((r) => r.id === button.dataset.publishRun); const result = await api(`/api/runs/${encodeURIComponent(run.id)}/publish`, { method: "POST", body: JSON.stringify({ published: !run.published }) }, true); run.published = result.published ? 1 : 0; renderRuns(); loadPublic(); toast(result.published ? "نمونه منتشر شد." : "انتشار نمونه لغو شد."); }
+      catch (error) { toast(error.message, true); }
+    });
+  }
+  function showRun(id) {
+    const run = state.runs.find((r) => r.id === id); if (!run) return;
+    state.selectedRun = run; $("output").textContent = run.output || run.error || "خروجی ندارد.";
+    $("outputLabel").textContent = `${run.status} · ${run.id}`;
+    $("logs").textContent = JSON.stringify(run.logs, null, 2);
+    $("preview").srcdoc = run.status === "completed" ? run.output : "";
+    $("history").scrollIntoView({ behavior: "smooth" });
+  }
+  function downloadHtml(text, filename = "agent-output") {
+    const blob = new Blob([text], { type: "text/html;charset=utf-8" }), link = document.createElement("a");
+    link.href = URL.createObjectURL(blob); link.download = `${String(filename).replace(/[^a-z0-9_-]+/gi, "-").slice(0, 60) || "agent-output"}.html`;
+    link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  }
+  async function loadFile(file) {
+    if (!file) return;
+    const raw = await file.text(), name = file.name.toLowerCase();
+    $("sourceFormat").value = name.endsWith(".md") || name.endsWith(".markdown") ? "md" : (name.endsWith(".yaml") || name.endsWith(".yml") ? "yaml" : "json");
+    $("definition").value = raw; $("definition").dataset.editId = "";
+    try { const def = parseDefinition(raw, $("sourceFormat").value); if (def.name) $("agentName").value = def.name; toast(`فایل ${file.name} بارگذاری شد.`); }
+    catch (error) { toast(`فایل بارگذاری شد، اما قالب آن هنوز معتبر نیست: ${error.message}`, true); }
+  }
+  $("saveToken").onclick = async () => {
+    state.token = $("adminToken").value.trim(); sessionStorage.setItem("agentLabToken", state.token); await loadAdmin();
+  };
+  $("adminToken").value = state.token;
+  $("providerForm").onsubmit = async (event) => {
+    event.preventDefault(); if (!requireAdmin()) return;
+    try {
+      const data = await api("/api/providers", { method: "POST", body: JSON.stringify({ name: $("providerName").value, model: $("providerModel").value, baseUrl: $("providerUrl").value, secretBinding: $("secretBinding").value }) }, true);
+      $("providerForm").reset(); toast(`Provider ذخیره شد؛ شناسه: ${data.id}`); await loadAdmin();
+    } catch (error) { toast(error.message, true); }
+  };
+  $("saveAgent").onclick = async () => {
+    if (!requireAdmin()) return;
+    try {
+      const raw = $("definition").value, format = $("sourceFormat").value, definition = parseDefinition(raw, format);
+      const payload = { id: $("definition").dataset.editId || undefined, name: $("agentName").value || definition.name, kind: $("agentKind").value, visibility: $("agentVisibility").value, sourceFormat: format, sourceText: raw, definition };
+      const result = await api("/api/agents", { method: "POST", body: JSON.stringify(payload) }, true);
+      $("definition").dataset.editId = result.id; toast("تعریف ذخیره شد."); await loadAdmin(); await loadPublic();
+    } catch (error) { toast(error.message, true); }
+  };
+  $("runAgent").onclick = async () => {
+    if (!requireAdmin()) return;
+    const agentId = $("selectedAgent").value, input = $("runInput").value.trim();
+    if (!agentId || !input) { toast("ایجنت و ورودی اجرا را مشخص کنید.", true); return; }
+    $("runStatus").textContent = "در حال اجرا…";
+    try {
+      const run = await api("/api/run", { method: "POST", body: JSON.stringify({ agentId, input }) }, true);
+      state.runs.unshift(run); $("runStatus").textContent = "اجرا تکمیل شد."; $("output").textContent = run.output; $("outputLabel").textContent = `${run.status} · ${run.id}`;
+      $("logs").textContent = JSON.stringify(run.logs, null, 2); $("preview").srcdoc = run.output; renderRuns();
+    } catch (error) { $("runStatus").textContent = error.message; toast(error.message, true); await loadAdmin(); }
+  };
+  $("scheduleAgent").onclick = async () => {
+    if (!requireAdmin()) return;
+    const agentId = $("selectedAgent").value; if (!agentId) return toast("ابتدا ایجنت را انتخاب کنید.", true);
+    const intervalMinutes = Number(prompt("فاصله اجرا چند دقیقه باشد؟ (۱ تا ۱۰۰۸۰)", "60"));
+    if (!Number.isInteger(intervalMinutes)) return;
+    try { const result = await api(`/api/agents/${encodeURIComponent(agentId)}/schedule`, { method: "POST", body: JSON.stringify({ intervalMinutes, input: $("runInput").value || "Scheduled run" }) }, true); toast(`زمان‌بندی ثبت شد. اجرای بعدی: ${new Date(result.nextRunAt).toLocaleString()}`); }
+    catch (error) { toast(error.message, true); }
+  };
+  $("downloadOutput").onclick = () => { if (!state.selectedRun?.output && !$("output").textContent) return toast("خروجی وجود ندارد.", true); downloadHtml(state.selectedRun?.output || $("output").textContent); };
+  $("publishOutput").onclick = async () => {
+    if (!requireAdmin()) return;
+    if (!state.selectedRun) return toast("ابتدا یک اجرای تکمیل‌شده را انتخاب کنید.", true);
+    try { await api(`/api/runs/${encodeURIComponent(state.selectedRun.id)}/publish`, { method: "POST", body: JSON.stringify({ published: true }) }, true); toast("نمونه منتشر شد."); await loadAdmin(); await loadPublic(); }
+    catch (error) { toast(error.message, true); }
+  };
+  $("dropZone").onclick = () => $("fileInput").click();
+  $("fileInput").onchange = (event) => loadFile(event.target.files[0]);
+  $("dropZone").ondragover = (event) => { event.preventDefault(); $("dropZone").classList.add("over"); };
+  $("dropZone").ondragleave = () => $("dropZone").classList.remove("over");
+  $("dropZone").ondrop = (event) => { event.preventDefault(); $("dropZone").classList.remove("over"); loadFile(event.dataTransfer.files[0]); };
+  document.querySelectorAll(".nav button").forEach((button) => button.onclick = () => $(button.dataset.target).scrollIntoView({ behavior: "smooth" }));
+  loadPublic(); if (state.token) loadAdmin();
+})();
+</script>
+</body>
+</html>

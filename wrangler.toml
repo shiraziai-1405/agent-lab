@@ -1,0 +1,18 @@
+name = "agent-lab"
+main = "src/worker.js"
+compatibility_date = "2026-12-31"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[vars]
+PROVIDER_HOST_ALLOWLIST = ""
+
+[triggers]
+crons = ["* * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "agent-lab-db"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
