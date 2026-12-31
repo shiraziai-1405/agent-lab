@@ -3,34 +3,59 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111827">
+  <meta name="theme-color" content="#11162a">
   <title>Agent Lab | آزمایشگاه ایجنت</title>
   <style>
-    :root{color-scheme:dark;--bg:#0b1020;--panel:#131b2d;--panel2:#182238;--line:#28344b;--text:#e5eaf3;--muted:#9aa8be;--accent:#8b9cff;--green:#43d6a0;--red:#ff7f8e}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -15%,#28345a 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:9px 14px;color:var(--text);background:var(--panel2)}button:hover{border-color:var(--accent)}button.primary{background:#5b69d6;border-color:#7885f0;color:white}button.warn{color:#ffb2bc}input,textarea,select{width:100%;border:1px solid var(--line);border-radius:9px;background:#0d1526;color:var(--text);padding:10px 12px;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--accent)}textarea{min-height:130px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;direction:ltr;text-align:left}label{display:block;color:var(--muted);font-size:13px;margin:12px 0 5px}a{color:#aab8ff}.shell{max-width:1440px;margin:auto;padding:28px}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:14px}.mark{width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,#9aa6ff,#5a67d8);display:grid;place-items:center;color:#0d1430;font-size:24px;font-weight:900}.brand h1{font-size:22px;margin:0}.brand p{margin:0;color:var(--muted);font-size:13px}.top-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.token{width:min(270px,48vw)}.nav{display:flex;gap:8px;overflow:auto;padding-bottom:5px;margin-bottom:20px}.nav button{white-space:nowrap}.layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,.75fr);gap:18px}.stack{display:grid;gap:18px;align-content:start}.card{background:linear-gradient(160deg,rgba(24,34,56,.97),rgba(17,26,44,.96));border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 12px 40px #0002}.card h2{font-size:17px;margin:0 0 5px}.sub{color:var(--muted);font-size:13px;margin:0 0 14px}.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}.row .fit{flex:0 0 auto}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.toolbar .spacer{flex:1}.item{padding:12px 0;border-top:1px solid var(--line)}.item:first-child{border-top:0}.item-title{display:flex;align-items:center;gap:8px;justify-content:space-between}.item p{color:var(--muted);font-size:13px;margin:4px 0}.badge{border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--muted);font-size:11px}.badge.public,.ok{color:var(--green)}.bad{color:var(--red)}.notice{padding:10px 12px;border:1px solid #786838;background:#3a321d;color:#f5dc8e;border-radius:10px;font-size:13px}.empty{color:var(--muted);padding:18px 4px}.drop{border:1px dashed #53627d;border-radius:12px;padding:16px;text-align:center;color:var(--muted);cursor:pointer}.drop.over{border-color:var(--accent);background:#232d49}.hidden{display:none!important}.status{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted);font-size:13px}.output{min-height:80px;max-height:300px;overflow:auto;background:#0b1220;border:1px solid var(--line);border-radius:9px;padding:12px;direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}.preview{width:100%;height:330px;background:white;border:1px solid var(--line);border-radius:9px}.sample{border-top:1px solid var(--line);padding:12px 0}.sample-actions{display:flex;gap:7px}.comment{border-top:1px solid var(--line);padding:10px 0}.comment p{margin:3px 0}.fine{font-size:12px;color:var(--muted)}.danger{color:#ffb2bc}.footer{color:var(--muted);font-size:12px;margin:24px 0 4px}.toast{position:fixed;bottom:22px;left:22px;max-width:420px;padding:12px 16px;background:#202c43;border:1px solid #53627d;border-radius:11px;box-shadow:0 8px 30px #0008;z-index:5}.toast.error{border-color:#873f4a;color:#ffc1c8}
-    .tool-choice{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line);margin:0}.tool-choice input{width:auto;flex:0 0 auto}.tool-choice span{overflow-wrap:anywhere}
-    @media(max-width:850px){.shell{padding:16px}.layout{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.token{width:100%}}@media(max-width:480px){.grid2{grid-template-columns:1fr}.row{align-items:stretch;flex-direction:column}.row .fit{width:100%}}
+    :root{color-scheme:dark;--bg:#0a0c18;--surface:#121628;--surface-raised:#191f36;--line:#282d47;--text:#f4f3ff;--muted:#a5abc6;--purple:#a58bff;--cyan:#62dff3;--pink:#ff77b7;--green:#66e4bd;--red:#ff849d;--shadow:0 24px 70px #0005}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}body{margin:0;background:radial-gradient(ellipse at 10% -15%,#49348155,transparent 38%),radial-gradient(ellipse at 100% 20%,#1260772b,transparent 32%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid #ffffff14;border-radius:13px;padding:10px 15px;color:var(--text);background:#ffffff08;transition:transform .18s,border-color .18s,background .18s}button:hover{border-color:#a58bff88;background:#a58bff14;transform:translateY(-1px)}button:active{transform:translateY(0)}button:disabled{opacity:.55;cursor:wait;transform:none}button.primary{background:linear-gradient(120deg,#8d5cff,#6847ed 55%,#397fe9);border-color:#b69cff70;color:white;box-shadow:0 10px 30px #754ef64a}button.primary:hover{box-shadow:0 14px 35px #754ef670}button.warn{color:#ffb2bc}input,textarea,select{width:100%;border:1px solid #ffffff18;border-radius:12px;background:#0c1020;color:var(--text);padding:11px 13px;outline:none;min-height:46px}input:focus,textarea:focus,select:focus{border-color:#aa92ff;box-shadow:0 0 0 3px #a58bff20}textarea{min-height:130px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;direction:ltr;text-align:left}label{display:block;color:var(--muted);font-size:13px;margin:12px 0 5px}a{color:#b7a7ff}.shell{max-width:1380px;margin:auto;padding:26px 30px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:23px}.brand{display:flex;align-items:center;gap:13px}.mark{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#d697ff 0%,#8a61ff 48%,#35cee0 100%);display:grid;place-items:center;color:#fff;font-size:23px;font-weight:900;box-shadow:0 8px 28px #895aff66}.brand h1{font-size:21px;letter-spacing:-.4px;margin:0}.brand p{margin:0;color:var(--muted);font-size:12px}.top-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.token{width:min(240px,45vw)}#languageSelector{width:auto;min-width:100px}.nav{display:flex;gap:8px;overflow:auto;padding:4px 2px 12px;margin-bottom:18px;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav button{white-space:nowrap;padding:9px 14px;border-radius:999px;background:#111426cc}.layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);gap:18px}.stack{display:grid;gap:16px;align-content:start}.card{background:linear-gradient(150deg,#171b30f2,#111626f5);border:1px solid #ffffff12;border-radius:22px;padding:21px;box-shadow:var(--shadow);backdrop-filter:blur(16px)}.card h2{font-size:17px;letter-spacing:-.2px;margin:0 0 4px}.sub{color:var(--muted);font-size:13px;margin:0 0 16px}.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}.row .fit{flex:0 0 auto}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.toolbar .spacer{flex:1}.item{padding:13px 0;border-top:1px solid #ffffff12}.item:first-child{border-top:0}.item-title{display:flex;align-items:center;gap:8px;justify-content:space-between}.item p{color:var(--muted);font-size:13px;margin:4px 0}.badge{border:1px solid #ffffff18;border-radius:999px;padding:3px 9px;color:var(--muted);font-size:11px;background:#ffffff06}.badge.public,.ok{color:var(--green)}.bad{color:var(--red)}.notice{padding:12px 14px;border:1px solid #f4c96840;background:#f4c96810;color:#f5dfa4;border-radius:14px;font-size:13px}.empty{color:var(--muted);padding:18px 4px}.drop{border:1px dashed #9f8bff62;border-radius:15px;padding:16px;text-align:center;color:var(--muted);cursor:pointer;background:#9471ff08}.drop.over{border-color:var(--cyan);background:#35cee018}.hidden{display:none!important}.status{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted);font-size:13px}.output{min-height:80px;max-height:300px;overflow:auto;background:#0a0e1b;border:1px solid #ffffff14;border-radius:12px;padding:13px;direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}.preview{width:100%;height:330px;background:white;border:1px solid #ffffff14;border-radius:12px}.sample{border-top:1px solid #ffffff12;padding:13px 0}.sample-actions{display:flex;gap:7px}.comment{border-top:1px solid #ffffff12;padding:10px 0}.comment p{margin:3px 0}.fine{font-size:12px;color:var(--muted)}.danger{color:#ffb2bc}.footer{color:var(--muted);font-size:12px;margin:23px 0 4px}.toast{position:fixed;bottom:22px;left:22px;max-width:min(420px,calc(100vw - 32px));padding:12px 16px;background:#20243b;border:1px solid #7862bb;border-radius:14px;box-shadow:0 12px 40px #0008;z-index:5}.toast.error{border-color:#873f4a;color:#ffc1c8}
+    .hero{position:relative;overflow:hidden;padding:28px 30px;margin:0 0 18px;border:1px solid #b89dff28;border-radius:25px;background:linear-gradient(112deg,#302257 0%,#222248 46%,#103346 100%);box-shadow:0 20px 70px #18133988}.hero:after{content:"";position:absolute;width:270px;height:270px;border-radius:50%;background:radial-gradient(circle,#9c76ff3b,transparent 68%);inset-inline-end:-55px;top:-130px;pointer-events:none}.hero-content{position:relative;z-index:1;max-width:690px}.eyebrow{display:inline-flex;align-items:center;gap:7px;padding:4px 10px;border:1px solid #ffffff20;background:#ffffff0b;border-radius:999px;color:#d4cbff;font-size:11px}.hero h2{font-size:clamp(23px,3vw,34px);line-height:1.35;letter-spacing:-.7px;margin:14px 0 8px}.hero p{color:#d1cee8;margin:0 0 18px;font-size:14px}.hero-actions{display:flex;gap:9px;flex-wrap:wrap}.hero-actions button{min-height:44px}.hero-mark{position:absolute;inset-inline-end:7%;top:50%;transform:translateY(-50%);width:116px;height:116px;border-radius:36px;display:grid;place-items:center;font-size:52px;color:white;background:linear-gradient(145deg,#e07dff,#9564ff 48%,#39d8de);box-shadow:0 20px 60px #7d54ff70;rotate:7deg}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:0 0 13px}.section-head h2{margin:0;font-size:17px}.section-head p{margin:2px 0 0;color:var(--muted);font-size:12px}.template-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.template-card{position:relative;overflow:hidden;padding:15px;border:1px solid #ffffff13;border-radius:17px;background:linear-gradient(145deg,#20233b,#151a2b);min-width:0}.template-card:after{content:"";position:absolute;width:110px;height:110px;border-radius:50%;inset-inline-end:-50px;top:-54px;background:radial-gradient(circle,var(--glow),transparent 68%)}.template-icon{position:relative;z-index:1;width:40px;height:40px;border-radius:14px;display:grid;place-items:center;color:white;font-size:19px;background:linear-gradient(140deg,var(--icon-a),var(--icon-b));box-shadow:0 7px 22px color-mix(in srgb,var(--icon-a),transparent 65%)}.template-card h3{font-size:14px;margin:12px 0 4px}.template-card p{color:var(--muted);font-size:12px;line-height:1.55;min-height:38px;margin:0 0 12px}.template-meta{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-bottom:10px}.template-card .use-template{width:100%;padding:8px 10px;font-size:12px}.stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:17px}.stat{padding:13px 15px;border:1px solid #ffffff12;border-radius:16px;background:linear-gradient(145deg,#1b2036,#131829)}.stat-label{color:var(--muted);font-size:11px}.stat-value{font-size:21px;font-weight:750;line-height:1.2;margin-top:3px}.stat-icon{float:inline-end;width:28px;height:28px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(140deg,#9d74ff44,#44d3e544);color:#d6ceff}.tool-choice{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #ffffff12;margin:0}.tool-choice input{width:auto;flex:0 0 auto}.tool-choice span{overflow-wrap:anywhere}
+    #agentPrompt{min-height:110px;font:inherit;direction:rtl;text-align:right}.workflow-steps{display:grid;gap:7px;margin-top:10px}.workflow-step{display:flex;align-items:center;gap:9px;padding:9px 11px;border:1px solid #ffffff12;border-radius:12px;background:#ffffff05;color:#dcdaf0;font-size:12px}.workflow-step b{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(135deg,#9b75ff,#38b8db);color:white;flex:0 0 auto}
+    @media(max-width:850px){.shell{padding:18px 16px 38px}.layout{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.top-right{width:100%}.token{flex:1;min-width:190px;width:auto}.hero{padding:24px}.hero-mark{inset-inline-end:5%;width:82px;height:82px;border-radius:27px;font-size:37px}.hero-content{max-width:75%}}
+    @media(max-width:520px){.shell{padding:13px 12px 30px}.brand h1{font-size:19px}.top-right{display:grid;grid-template-columns:1fr 1fr}.top-right #languageSelector{grid-column:1}.top-right #adminToken{grid-column:1 / -1;grid-row:2;width:100%}.top-right #saveToken{grid-column:1;grid-row:3}.top-right #deployButton{grid-column:2;grid-row:3}.top-right #connection{grid-column:1 / -1}.hero{padding:20px 18px;border-radius:21px}.hero h2{font-size:23px}.hero p{font-size:13px}.hero-mark{inset-inline-end:4%;top:25px;transform:none;width:52px;height:52px;border-radius:18px;font-size:25px}.hero-content{max-width:none;padding-top:48px}.hero-actions button{flex:1}.template-grid{grid-template-columns:1fr 1fr;gap:8px}.template-card{padding:12px}.template-card h3{font-size:13px}.template-card p{font-size:11px;min-height:48px}.template-icon{width:36px;height:36px;border-radius:12px}.stats-grid{gap:7px}.stat{padding:10px}.stat-value{font-size:18px}.stat-label{font-size:10px}.card{padding:16px;border-radius:19px}.grid2{grid-template-columns:1fr}.row{align-items:stretch;flex-direction:column}.row .fit{width:100%}.nav{margin-inline:-2px}.nav button{padding:8px 12px;font-size:12px}}
   </style>
 </head>
 <body>
 <main class="shell">
   <header class="top">
-    <div class="brand"><div class="mark">A</div><div><h1>Agent Lab</h1><p>آزمایشگاه ساخت و اجرای ایجنت و ورک‌فلو</p></div></div>
+    <div class="brand"><div class="mark">✦</div><div><h1>Agent Lab</h1><p>آزمایشگاه ساخت و اجرای ایجنت و ورک‌فلو</p></div></div>
     <div class="top-right"><select id="languageSelector" aria-label="زبان رابط"><option value="fa">فارسی</option><option value="en">English</option></select><input id="adminToken" class="token" type="password" autocomplete="off" placeholder="توکن مدیریت (ADMIN_TOKEN)"><button id="saveToken">اتصال</button><button id="deployButton" class="primary">Deploy به Cloudflare</button><span id="connection" class="fine">عمومی</span></div>
   </header>
+  <section class="hero">
+    <div class="hero-mark" aria-hidden="true">✦</div>
+    <div class="hero-content">
+      <span class="eyebrow"><span>●</span> فضای کار هوشمند شما</span>
+      <h2>از یک ایده تا یک ایجنت آماده، ساده و سریع</h2>
+      <p>مدل‌تان را وصل کنید، از قالب‌های آماده شروع کنید و بدون کدنویسی ایجنت یا ورک‌فلو بسازید.</p>
+      <div class="hero-actions"><button class="primary" data-scroll="templates">دیدن قالب‌های آماده</button><button data-scroll="providers">اتصال اولین مدل</button></div>
+    </div>
+  </section>
   <nav class="nav" aria-label="بخش‌ها">
-    <button data-target="workspace">فضای کار</button><button data-target="providers">Providerها</button><button data-target="mcp">اتصال MCP</button><button data-target="agents">ایجنت‌ها</button><button data-target="community">انتشار و جامعه</button><button data-target="history">اجراها</button>
+    <button data-target="templates">قالب‌های آماده</button><button data-target="workspace">فضای کار</button><button data-target="providers">Providerها</button><button data-target="mcp">اتصال MCP</button><button data-target="agents">ایجنت‌ها</button><button data-target="community">انتشار و جامعه</button><button data-target="history">اجراها</button>
   </nav>
   <div class="layout">
     <section class="stack">
+      <article class="card" id="templates">
+        <div class="section-head"><div><h2>شروع سریع با قالب آماده</h2><p>چند ایجنت و ورک‌فلو نمونه؛ انتخاب کنید، شخصی‌سازی و ذخیره کنید.</p></div><span class="badge" id="templateCount">—</span></div>
+        <div id="templateGrid" class="template-grid"><div class="empty">قالب‌ها در حال بارگذاری…</div></div>
+        <p id="templateHint" class="fine" style="margin:12px 0 0">قالب‌ها فقط نمونه‌اند؛ بعد از انتخاب مدل، می‌توانید هرکدام را به ایجنت خودتان تبدیل کنید.</p>
+      </article>
+      <div class="stats-grid">
+        <div class="stat"><span class="stat-icon">✧</span><div class="stat-label">ایجنت‌های شما</div><div class="stat-value" id="agentStat">—</div></div>
+        <div class="stat"><span class="stat-icon">◈</span><div class="stat-label">مدل‌های متصل</div><div class="stat-value" id="providerStat">—</div></div>
+        <div class="stat"><span class="stat-icon">↗</span><div class="stat-label">اجراهای انجام‌شده</div><div class="stat-value" id="runStat">—</div></div>
+      </div>
       <article class="card" id="workspace">
-        <h2>تعریف و اجرای ایجنت</h2><p class="sub">فایل JSON، YAML یا Markdown را بکشید و رها کنید، یا تعریف را در ویرایشگر قرار دهید.</p>
-        <div id="dropZone" class="drop">فایل تعریف را اینجا رها کنید یا برای انتخاب کلیک کنید<input id="fileInput" type="file" accept=".json,.yaml,.yml,.md,.markdown,text/*" class="hidden"></div>
-        <div class="grid2"><div><label for="agentName">نام</label><input id="agentName" placeholder="نام قابل‌نمایش"></div><div><label for="agentKind">نوع</label><select id="agentKind"><option value="agent">ایجنت</option><option value="workflow">ورک‌فلو ترتیبی</option></select></div></div>
-        <div class="grid2"><div><label for="agentVisibility">دسترسی</label><select id="agentVisibility"><option value="private">خصوصی</option><option value="public">انتشار عمومی</option></select></div><div><label for="sourceFormat">قالب تعریف</label><select id="sourceFormat"><option value="json">JSON</option><option value="yaml">YAML</option><option value="md">Markdown</option></select></div></div>
+        <h2>تعریف و اجرای ایجنت</h2><p class="sub">قالب آماده را انتخاب کنید یا مشخصات سادهٔ ایجنت را بنویسید. واردکردن فایل در تنظیمات پیشرفته است.</p>
+        <div class="grid2"><div><label for="agentName">نام</label><input id="agentName" placeholder="نام قابل‌نمایش"></div><div><label for="builderProvider">مدل برای اجرا</label><select id="builderProvider"><option value="">اول یک Provider اضافه کنید</option></select></div></div>
+        <div id="agentPromptWrap"><label for="agentPrompt">چه کاری انجام دهد؟</label><textarea id="agentPrompt" placeholder="مثلاً: به پرسش‌ها با زبان ساده و مرحله‌به‌مرحله پاسخ بده."></textarea></div>
+        <div id="workflowSteps" class="workflow-steps hidden"></div>
+        <div class="grid2"><div><label for="agentKind">نوع</label><select id="agentKind"><option value="agent">ایجنت</option><option value="workflow">ورک‌فلو ترتیبی</option></select></div><div><label for="agentVisibility">دسترسی</label><select id="agentVisibility"><option value="private">خصوصی</option><option value="public">انتشار عمومی</option></select></div></div>
+        <details style="margin-top:12px"><summary class="fine" style="cursor:pointer">تنظیمات پیشرفته و فایل تعریف (JSON / YAML / Markdown)</summary>
+          <div class="grid2"><div><label for="sourceFormat">قالب تعریف</label><select id="sourceFormat"><option value="json">JSON</option><option value="yaml">YAML</option><option value="md">Markdown</option></select></div><div id="dropZone" class="drop" style="margin-top:12px">واردکردن فایل تعریف<input id="fileInput" type="file" accept=".json,.yaml,.yml,.md,.markdown,text/*" class="hidden"></div></div>
+          <label for="definition">تعریف ایجنت / ورک‌فلو</label><textarea id="definition" spellcheck="false" placeholder='{"name":"...","providerId":"...","prompt":"... {{input}} ...","outputFormat":"html"}'></textarea>
+        </details>
         <label for="cacheTtl">کش پاسخ</label><select id="cacheTtl"><option value="0">خاموش</option><option value="60">۱ دقیقه</option><option value="300">۵ دقیقه</option><option value="900">۱۵ دقیقه</option><option value="3600">۱ ساعت</option></select>
         <label>ابزارهای مجاز برای این ایجنت</label><div id="mcpToolList" class="fine">ابتدا سرور MCP اضافه و ابزارهای آن را بارگذاری کنید.</div>
-        <label for="definition">تعریف ایجنت / ورک‌فلو</label><textarea id="definition" spellcheck="false" placeholder='{"name":"...","providerId":"...","prompt":"... {{input}} ...","outputFormat":"html"}'></textarea>
         <div class="toolbar" style="margin-top:12px"><button id="saveAgent" class="primary">ذخیره تعریف</button><span class="fine">کلیدهای Provider در این فرم تعریف نمی‌شوند.</span></div>
         <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
         <div class="grid2"><div><label for="selectedAgent">ایجنت</label><select id="selectedAgent"></select></div><div><label for="runInput">ورودی اجرا</label><input id="runInput" placeholder="درخواست یا ورودی"></div></div>
@@ -80,10 +105,11 @@
 <script>
 (() => {
   const $ = (id) => document.getElementById(id);
-  const state = { token: sessionStorage.getItem("agentLabToken") || "", agents: [], providers: [], mcpServers: [], selectedTools: [], runs: [], schedules: [], selectedRun: null };
+  const state = { token: sessionStorage.getItem("agentLabToken") || "", agents: [], providers: [], mcpServers: [], selectedTools: [], templates: [], draftSteps: [], runs: [], schedules: [], selectedRun: null };
   let locale = { translations: {} };
   const translationRecords = new WeakMap();
   let translationObserver;
+  const t = (text) => locale.translations[text] || text;
   function applyTextTranslation(node) {
     let record = translationRecords.get(node);
     if (!record || node.data !== record.last) record = { source: node.data, last: node.data };
@@ -124,12 +150,13 @@
     }
   }
   async function setLocale(language) {
-    const response = await fetch(`/locales/${encodeURIComponent(language)}.json`);
+    const response = await fetch(`/locales/${encodeURIComponent(language)}.json`, { cache: "no-cache" });
     if (!response.ok) throw new Error(`Could not load locale ${language}.`);
     locale = await response.json();
     document.documentElement.lang = language;
     document.documentElement.dir = locale.direction;
     translateTree(document.body);
+    if (state.templates.length) renderTemplates();
     if (!translationObserver) {
       translationObserver = new MutationObserver((changes) => changes.forEach((change) => {
         if (change.type === "characterData") applyTextTranslation(change.target);
@@ -230,12 +257,102 @@
     if (state.agents.some((a) => a.id === current)) select.value = current;
     if (!state.agents.length) select.innerHTML = '<option value="">تعریفی ندارید</option>';
   }
+  function renderTemplates() {
+    $("templateCount").textContent = `${state.templates.length} ${t("قالب")}`;
+    $("templateGrid").innerHTML = state.templates.map((template) => {
+      const colors = template.accent.every((color) => /^#[0-9a-f]{6}$/i.test(color)) ? template.accent : ["#8b70ff", "#4b8aff"];
+      const stepCount = template.steps?.length || 1;
+      const type = template.kind === "workflow" ? t("ورک‌فلو") : t("ایجنت");
+      return `<article class="template-card" style="--icon-a:${colors[0]};--icon-b:${colors[1]};--glow:${colors[0]}44">
+        <div class="template-icon" aria-hidden="true">${esc(template.icon)}</div>
+        <h3>${esc(t(template.titleKey))}</h3>
+        <p>${esc(t(template.descriptionKey))}</p>
+        <div class="template-meta"><span class="badge">${type}</span><span class="fine">${stepCount} ${t(template.kind === "workflow" ? "مرحله" : "دستور")}</span></div>
+        <button class="use-template" data-template="${esc(template.id)}">${esc(t("استفاده از قالب"))}</button>
+      </article>`;
+    }).join("");
+    $("templateGrid").querySelectorAll("[data-template]").forEach((button) => {
+      button.onclick = () => useTemplate(button.dataset.template);
+    });
+  }
+  function useTemplate(templateId) {
+    const template = state.templates.find((item) => item.id === templateId);
+    if (!template) return;
+    if (!state.providers.length) {
+      toast(t("برای استفاده از قالب، اول یک مدل در بخش Providerها وصل کنید."), true);
+      $("providers").scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+    const provider = state.providers[0];
+    const definition = {
+      name: t(template.titleKey),
+      providerId: provider.id,
+      prompt: template.prompt || "",
+      outputFormat: template.outputFormat || "text",
+      cacheTtlSeconds: template.cacheTtlSeconds || 0,
+      ...(template.steps ? { steps: template.steps } : {}),
+      tools: [],
+    };
+    $("agentKind").onchange = renderWorkflowDraft;
+    $("agentName").value = t(template.titleKey);
+    $("builderProvider").value = provider.id;
+    $("agentPrompt").value = template.prompt || "";
+    $("agentKind").value = template.kind;
+    $("agentVisibility").value = "private";
+    $("cacheTtl").value = String(definition.cacheTtlSeconds);
+    $("sourceFormat").value = "json";
+    state.draftSteps = template.steps || [];
+    renderWorkflowDraft();
+    $("definition").value = JSON.stringify(definition, null, 2);
+    $("definition").dataset.editId = "";
+    state.selectedTools = [];
+    renderMcpTools();
+    $("workspace").scrollIntoView({ behavior: "smooth" });
+    toast(t("templateReady").replace("{name}", t(template.titleKey)));
+  }
+  async function loadTemplates() {
+    const response = await fetch("/templates.json");
+    if (!response.ok) throw new Error("قالب‌های آماده بارگذاری نشدند.");
+    const data = await response.json();
+    if (!Array.isArray(data.templates)) throw new Error("فهرست قالب‌ها معتبر نیست.");
+    state.templates = data.templates;
+    renderTemplates();
+  }
+  function renderStats() {
+    $("agentStat").textContent = state.agents.length;
+    $("providerStat").textContent = state.providers.length;
+    $("runStat").textContent = state.runs.length;
+  }
+  function renderWorkflowDraft() {
+    const workflow = $("agentKind").value === "workflow" && state.draftSteps.length > 0;
+    $("workflowSteps").classList.toggle("hidden", !workflow);
+    $("agentPromptWrap").classList.toggle("hidden", workflow);
+    if (!workflow) {
+      $("workflowSteps").textContent = "";
+      return;
+    }
+    $("workflowSteps").innerHTML = `<span class="fine">${state.draftSteps.length} ${esc(t("مرحلهٔ آماده برای این ورک‌فلو"))}</span>` +
+      state.draftSteps.map((step, index) => `<div class="workflow-step"><b>${index + 1}</b><span>${esc(t(step.name))}</span></div>`).join("");
+  }
+  function renderBuilderProviders() {
+    const select = $("builderProvider");
+    const previous = select.value;
+    select.innerHTML = state.providers.length
+      ? state.providers.map((provider) => `<option value="${esc(provider.id)}">${esc(provider.name)} · ${esc(provider.model)}</option>`).join("")
+      : '<option value="">اول یک Provider اضافه کنید</option>';
+    if (state.providers.some((provider) => provider.id === previous)) select.value = previous;
+    else if (state.providers.length) select.value = state.providers[0].id;
+  }
   function renderAgents() {
     $("agentList").innerHTML = state.agents.length ? state.agents.map((a) => `<div class="item"><div class="item-title"><strong>${esc(a.name)}</strong><span class="badge ${a.visibility}">${a.visibility === "public" ? "عمومی" : "خصوصی"}</span></div><p>${esc(a.kind)} · ${esc(a.id)}</p><div class="toolbar"><button data-edit="${esc(a.id)}">ویرایش</button><button data-pick="${esc(a.id)}">انتخاب برای اجرا</button></div></div>`).join("") : '<div class="empty">برای افزودن تعریف، توکن مدیریت را وارد کنید.</div>';
     renderAgentOptions();
     $("agentList").querySelectorAll("[data-edit]").forEach((b) => b.onclick = () => {
       const a = state.agents.find((x) => x.id === b.dataset.edit); if (!a) return;
       $("agentName").value = a.name; $("agentKind").value = a.kind; $("agentVisibility").value = a.visibility;
+      $("builderProvider").value = a.definition.providerId;
+      $("agentPrompt").value = a.definition.prompt || "";
+      state.draftSteps = a.definition.steps || [];
+      renderWorkflowDraft();
       $("cacheTtl").value = String(a.definition.cacheTtlSeconds || 0);
       state.selectedTools = a.definition.tools || [];
       renderMcpTools();
@@ -246,7 +363,9 @@
     $("agentList").querySelectorAll("[data-pick]").forEach((b) => b.onclick = () => { $("selectedAgent").value = b.dataset.pick; $("workspace").scrollIntoView({ behavior: "smooth" }); });
   }
   function renderProviders() {
+    renderBuilderProviders();
     $("providerList").innerHTML = state.providers.length ? state.providers.map((p) => `<div class="item"><strong>${esc(p.name)}</strong><p>${esc(p.model)} · ${esc(p.base_url)}</p><p>${p.has_api_key ? "کلید در Worker رمزگذاری شده است." : `Secret binding قدیمی: ${esc(p.secret_binding)}`} · ID: <code>${esc(p.id)}</code></p></div>`).join("") : "Provider ثبت نشده است.";
+    renderStats();
   }
   function renderMcpTools() {
     const available = state.mcpServers.flatMap((server) => (server.tools || []).map((tool) => ({ server, tool })));
@@ -311,6 +430,7 @@
       const [agents, providers, mcp, runs, schedules, usage] = await Promise.all([api("/api/agents", {}, true), api("/api/providers", {}, true), api("/api/mcp/servers", {}, true), api("/api/runs", {}, true), api("/api/schedules", {}, true), api("/api/usage", {}, true)]);
       state.agents = agents.agents; state.providers = providers.providers; state.mcpServers = mcp.servers; state.runs = runs.runs; state.schedules = schedules.schedules;
       renderAgents(); renderProviders(); renderRuns(); renderSchedules();
+      renderStats();
       renderMcpServers(); renderMcpTools();
       renderUsage(usage.usage);
       $("connection").textContent = "مدیریت متصل";
@@ -328,6 +448,7 @@
       const a = state.agents.find((x) => x.id === r.agent_id);
       return `<div class="item"><div class="item-title"><strong>${esc(a?.name || r.agent_id)}</strong><span class="badge ${r.status === "completed" ? "public" : ""}">${esc(r.status)}</span></div><p>${esc(new Date(r.created_at).toLocaleString())}</p><div class="toolbar"><button data-run="${esc(r.id)}">جزئیات</button>${r.status === "completed" ? `<button data-publish-run="${esc(r.id)}">${r.published ? "لغو انتشار نمونه" : "انتشار نمونه"}</button>` : ""}</div></div>`;
     }).join("") : '<div class="empty">اجرایی ثبت نشده است.</div>';
+    renderStats();
     $("runList").querySelectorAll("[data-run]").forEach((button) => button.onclick = () => showRun(button.dataset.run));
     $("runList").querySelectorAll("[data-publish-run]").forEach((button) => button.onclick = async () => {
       try { const run = state.runs.find((r) => r.id === button.dataset.publishRun); const result = await api(`/api/runs/${encodeURIComponent(run.id)}/publish`, { method: "POST", body: JSON.stringify({ published: !run.published }) }, true); run.published = result.published ? 1 : 0; renderRuns(); loadPublic(); toast(result.published ? "نمونه منتشر شد." : "انتشار نمونه لغو شد."); }
@@ -405,9 +526,26 @@
   $("saveAgent").onclick = async () => {
     if (!requireAdmin()) return;
     try {
-      const raw = $("definition").value, format = $("sourceFormat").value, definition = parseDefinition(raw, format);
+      const advanced = $("definition").closest("details").open;
+      const format = advanced ? $("sourceFormat").value : "json";
+      const definition = advanced
+        ? parseDefinition($("definition").value, format)
+        : {
+          name: $("agentName").value.trim(),
+          providerId: $("builderProvider").value,
+          prompt: $("agentKind").value === "workflow" ? "" : $("agentPrompt").value.trim(),
+          ...(state.draftSteps.length
+            ? { steps: state.draftSteps }
+            : $("agentKind").value === "workflow"
+              ? { steps: [{ name: "گام ۱", prompt: $("agentPrompt").value.trim() }] }
+              : {}),
+          outputFormat: "text",
+        };
+      if (!definition.name) definition.name = $("agentName").value.trim();
+      if (!definition.providerId) throw new Error("اول در بخش Providerها یک مدل اضافه کنید.");
       definition.cacheTtlSeconds = Number($("cacheTtl").value);
       definition.tools = state.selectedTools;
+      const raw = advanced ? $("definition").value : JSON.stringify(definition, null, 2);
       const payload = { id: $("definition").dataset.editId || undefined, name: $("agentName").value || definition.name, kind: $("agentKind").value, visibility: $("agentVisibility").value, sourceFormat: format, sourceText: raw, definition };
       const result = await api("/api/agents", { method: "POST", body: JSON.stringify(payload) }, true);
       $("definition").dataset.editId = result.id; toast("تعریف ذخیره شد."); await loadAdmin(); await loadPublic();
@@ -455,6 +593,8 @@
   $("dropZone").ondragleave = () => $("dropZone").classList.remove("over");
   $("dropZone").ondrop = (event) => { event.preventDefault(); $("dropZone").classList.remove("over"); loadFile(event.dataTransfer.files[0]); };
   document.querySelectorAll(".nav button").forEach((button) => button.onclick = () => $(button.dataset.target).scrollIntoView({ behavior: "smooth" }));
+  document.querySelectorAll("[data-scroll]").forEach((button) => button.onclick = () => $(button.dataset.scroll).scrollIntoView({ behavior: "smooth" }));
+  loadTemplates().catch((error) => { $("templateGrid").textContent = error.message; });
   loadPublic(); if (state.token) loadAdmin();
   setLocale($("languageSelector").value).catch((error) => { $("notice").textContent = error.message; });
 })();
