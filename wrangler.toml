@@ -8,6 +8,7 @@ binding = "ASSETS"
 
 [vars]
 PROVIDER_HOST_ALLOWLIST = ""
+MCP_HOST_ALLOWLIST = ""
 GITHUB_OWNER = ""
 GITHUB_REPO = ""
 GITHUB_WORKFLOW_FILE = "deploy.yml"
@@ -15,8 +16,3 @@ TELEGRAM_AGENT_ID = ""
 
 [triggers]
 crons = ["* * * * *"]
-
-[[d1_databases]]
-binding = "DB"
-database_name = "agent-lab-db"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"

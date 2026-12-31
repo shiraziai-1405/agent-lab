@@ -8,6 +8,7 @@
   <style>
     :root{color-scheme:dark;--bg:#0b1020;--panel:#131b2d;--panel2:#182238;--line:#28344b;--text:#e5eaf3;--muted:#9aa8be;--accent:#8b9cff;--green:#43d6a0;--red:#ff7f8e}
     *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -15%,#28345a 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:9px 14px;color:var(--text);background:var(--panel2)}button:hover{border-color:var(--accent)}button.primary{background:#5b69d6;border-color:#7885f0;color:white}button.warn{color:#ffb2bc}input,textarea,select{width:100%;border:1px solid var(--line);border-radius:9px;background:#0d1526;color:var(--text);padding:10px 12px;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--accent)}textarea{min-height:130px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;direction:ltr;text-align:left}label{display:block;color:var(--muted);font-size:13px;margin:12px 0 5px}a{color:#aab8ff}.shell{max-width:1440px;margin:auto;padding:28px}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:14px}.mark{width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,#9aa6ff,#5a67d8);display:grid;place-items:center;color:#0d1430;font-size:24px;font-weight:900}.brand h1{font-size:22px;margin:0}.brand p{margin:0;color:var(--muted);font-size:13px}.top-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.token{width:min(270px,48vw)}.nav{display:flex;gap:8px;overflow:auto;padding-bottom:5px;margin-bottom:20px}.nav button{white-space:nowrap}.layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,.75fr);gap:18px}.stack{display:grid;gap:18px;align-content:start}.card{background:linear-gradient(160deg,rgba(24,34,56,.97),rgba(17,26,44,.96));border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 12px 40px #0002}.card h2{font-size:17px;margin:0 0 5px}.sub{color:var(--muted);font-size:13px;margin:0 0 14px}.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}.row .fit{flex:0 0 auto}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.toolbar .spacer{flex:1}.item{padding:12px 0;border-top:1px solid var(--line)}.item:first-child{border-top:0}.item-title{display:flex;align-items:center;gap:8px;justify-content:space-between}.item p{color:var(--muted);font-size:13px;margin:4px 0}.badge{border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--muted);font-size:11px}.badge.public,.ok{color:var(--green)}.bad{color:var(--red)}.notice{padding:10px 12px;border:1px solid #786838;background:#3a321d;color:#f5dc8e;border-radius:10px;font-size:13px}.empty{color:var(--muted);padding:18px 4px}.drop{border:1px dashed #53627d;border-radius:12px;padding:16px;text-align:center;color:var(--muted);cursor:pointer}.drop.over{border-color:var(--accent);background:#232d49}.hidden{display:none!important}.status{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted);font-size:13px}.output{min-height:80px;max-height:300px;overflow:auto;background:#0b1220;border:1px solid var(--line);border-radius:9px;padding:12px;direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}.preview{width:100%;height:330px;background:white;border:1px solid var(--line);border-radius:9px}.sample{border-top:1px solid var(--line);padding:12px 0}.sample-actions{display:flex;gap:7px}.comment{border-top:1px solid var(--line);padding:10px 0}.comment p{margin:3px 0}.fine{font-size:12px;color:var(--muted)}.danger{color:#ffb2bc}.footer{color:var(--muted);font-size:12px;margin:24px 0 4px}.toast{position:fixed;bottom:22px;left:22px;max-width:420px;padding:12px 16px;background:#202c43;border:1px solid #53627d;border-radius:11px;box-shadow:0 8px 30px #0008;z-index:5}.toast.error{border-color:#873f4a;color:#ffc1c8}
+    .tool-choice{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line);margin:0}.tool-choice input{width:auto;flex:0 0 auto}.tool-choice span{overflow-wrap:anywhere}
     @media(max-width:850px){.shell{padding:16px}.layout{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.token{width:100%}}@media(max-width:480px){.grid2{grid-template-columns:1fr}.row{align-items:stretch;flex-direction:column}.row .fit{width:100%}}
   </style>
 </head>
@@ -15,10 +16,10 @@
 <main class="shell">
   <header class="top">
     <div class="brand"><div class="mark">A</div><div><h1>Agent Lab</h1><p>آزمایشگاه ساخت و اجرای ایجنت و ورک‌فلو</p></div></div>
-    <div class="top-right"><input id="adminToken" class="token" type="password" autocomplete="off" placeholder="توکن مدیریت (ADMIN_TOKEN)"><button id="saveToken">اتصال</button><button id="deployButton" class="primary">Deploy به Cloudflare</button><span id="connection" class="fine">عمومی</span></div>
+    <div class="top-right"><select id="languageSelector" aria-label="زبان رابط"><option value="fa">فارسی</option><option value="en">English</option></select><input id="adminToken" class="token" type="password" autocomplete="off" placeholder="توکن مدیریت (ADMIN_TOKEN)"><button id="saveToken">اتصال</button><button id="deployButton" class="primary">Deploy به Cloudflare</button><span id="connection" class="fine">عمومی</span></div>
   </header>
   <nav class="nav" aria-label="بخش‌ها">
-    <button data-target="workspace">فضای کار</button><button data-target="providers">Providerها</button><button data-target="agents">ایجنت‌ها</button><button data-target="community">انتشار و جامعه</button><button data-target="history">اجراها</button>
+    <button data-target="workspace">فضای کار</button><button data-target="providers">Providerها</button><button data-target="mcp">اتصال MCP</button><button data-target="agents">ایجنت‌ها</button><button data-target="community">انتشار و جامعه</button><button data-target="history">اجراها</button>
   </nav>
   <div class="layout">
     <section class="stack">
@@ -27,8 +28,10 @@
         <div id="dropZone" class="drop">فایل تعریف را اینجا رها کنید یا برای انتخاب کلیک کنید<input id="fileInput" type="file" accept=".json,.yaml,.yml,.md,.markdown,text/*" class="hidden"></div>
         <div class="grid2"><div><label for="agentName">نام</label><input id="agentName" placeholder="نام قابل‌نمایش"></div><div><label for="agentKind">نوع</label><select id="agentKind"><option value="agent">ایجنت</option><option value="workflow">ورک‌فلو ترتیبی</option></select></div></div>
         <div class="grid2"><div><label for="agentVisibility">دسترسی</label><select id="agentVisibility"><option value="private">خصوصی</option><option value="public">انتشار عمومی</option></select></div><div><label for="sourceFormat">قالب تعریف</label><select id="sourceFormat"><option value="json">JSON</option><option value="yaml">YAML</option><option value="md">Markdown</option></select></div></div>
+        <label for="cacheTtl">کش پاسخ</label><select id="cacheTtl"><option value="0">خاموش</option><option value="60">۱ دقیقه</option><option value="300">۵ دقیقه</option><option value="900">۱۵ دقیقه</option><option value="3600">۱ ساعت</option></select>
+        <label>ابزارهای مجاز برای این ایجنت</label><div id="mcpToolList" class="fine">ابتدا سرور MCP اضافه و ابزارهای آن را بارگذاری کنید.</div>
         <label for="definition">تعریف ایجنت / ورک‌فلو</label><textarea id="definition" spellcheck="false" placeholder='{"name":"...","providerId":"...","prompt":"... {{input}} ...","outputFormat":"html"}'></textarea>
-        <div class="toolbar" style="margin-top:12px"><button id="saveAgent" class="primary">ذخیره تعریف</button><span class="fine">secret در این فرم وارد نمی‌شود؛ فقط نام binding امن</span></div>
+        <div class="toolbar" style="margin-top:12px"><button id="saveAgent" class="primary">ذخیره تعریف</button><span class="fine">کلیدهای Provider در این فرم تعریف نمی‌شوند.</span></div>
         <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
         <div class="grid2"><div><label for="selectedAgent">ایجنت</label><select id="selectedAgent"></select></div><div><label for="runInput">ورودی اجرا</label><input id="runInput" placeholder="درخواست یا ورودی"></div></div>
         <div class="toolbar" style="margin-top:12px"><button id="runAgent" class="primary">اجرای ایجنت</button><label class="fit" for="scheduleInterval">فاصله (دقیقه)</label><input id="scheduleInterval" class="fit" type="number" min="1" max="10080" value="60" style="width:105px"><button id="scheduleAgent">ثبت زمان‌بندی</button><span id="runStatus" class="status"></span></div>
@@ -39,10 +42,21 @@
         <form id="providerForm">
           <div class="grid2"><div><label for="providerName">نام</label><input id="providerName" required placeholder="نام سرویس"></div><div><label for="providerModel">مدل</label><input id="providerModel" required placeholder="شناسه مدل"></div></div>
           <label for="providerUrl">Base URL</label><input id="providerUrl" required type="url" placeholder="https://host.example/v1">
-          <label for="secretBinding">نام Cloudflare secret binding</label><input id="secretBinding" required pattern="[A-Z][A-Z0-9_]{1,63}" placeholder="MY_PROVIDER_KEY">
-          <p class="fine">مقدار کلید را اینجا وارد نکنید. آن را با <code>wrangler secret put نام_BINDING</code> ثبت کنید.</p>
+          <label for="providerApiKey">کلید API ارائه‌دهنده</label><input id="providerApiKey" required type="password" autocomplete="new-password" placeholder="کلید فقط از راه امن به Worker فرستاده می‌شود">
+          <div class="toolbar" style="margin-top:8px"><button id="loadProviderModels" type="button">بارگذاری مدل‌ها</button><select id="providerModels" aria-label="مدل‌های پیدا شده"><option value="">یا شناسهٔ مدل را دستی وارد کنید</option></select></div>
+          <p class="fine">کلید در Worker با AES-GCM رمزگذاری می‌شود و متن خام آن در D1 ذخیره نمی‌شود.</p>
           <button class="primary" type="submit">افزودن Provider</button>
         </form><div id="providerList" class="fine" style="margin-top:14px"></div>
+      </article>
+      <article class="card" id="mcp">
+        <h2>اتصال به MCP</h2><p class="sub">سرورهای MCP مجاز را متصل کنید؛ ابزارها فقط پس از انتخاب برای ایجنت در دسترس مدل قرار می‌گیرند.</p>
+        <form id="mcpForm">
+          <label for="mcpName">نام اتصال</label><input id="mcpName" required placeholder="مثلاً ابزارهای داخلی">
+          <label for="mcpUrl">آدرس HTTPS سرور MCP</label><input id="mcpUrl" required type="url" placeholder="https://mcp.example.com/mcp">
+          <label for="mcpApiKey">توکن سرور (در صورت نیاز)</label><input id="mcpApiKey" type="password" autocomplete="new-password">
+          <button class="primary" type="submit" style="margin-top:10px">اتصال و دریافت ابزارها</button>
+        </form>
+        <div id="mcpServerList" style="margin-top:12px"></div>
       </article>
       <article class="card" id="agents"><h2>ایجنت‌های من</h2><p class="sub">تعریف‌ها در D1 ذخیره می‌شوند؛ انتشار عمومی برای نمایش در فهرست جامعه است.</p><div id="agentList"></div></article>
       <article class="card" id="history"><h2>خروجی و گزارش اجرا</h2><p class="sub">خروجی HTML را می‌توان امن پیش‌نمایش کرد، دانلود کرد یا به‌عنوان نمونهٔ عمومی منتشر کرد.</p>
@@ -55,8 +69,9 @@
     </section>
     <aside class="stack">
       <article class="card" id="community"><h2>فهرست عمومی و نمونه‌ها</h2><p class="sub">ایجنت‌های منتشرشده، لینک تبلیغاتی و نظرهای کاربران.</p><div id="publicAgents"></div><h3 style="font-size:15px;margin-top:18px">نمونه خروجی HTML</h3><div id="samples"></div></article>
-      <article class="card" id="quickStart"><h2>شروع در چند دقیقه</h2><p class="sub">راهنمای ساده برای راه‌اندازی آزمایشگاه</p><ol style="padding-right:22px"><li>توکن مدیریت را از کسی که Worker را راه‌اندازی کرده بگیرید و بالا وارد کنید.</li><li>در بخش Providerها، نشانی سرویس مدل و نام secret را ثبت کنید.</li><li>یک فایل JSON/YAML/Markdown وارد کنید یا تعریف ایجنت را بنویسید.</li><li>ایجنت را ذخیره کنید، از فهرست انتخاب کنید و ورودی بدهید.</li><li>برای انتشار، دسترسی ایجنت را عمومی کنید؛ نمونهٔ اجرا را جداگانه منتشر کنید.</li><li>برای بروزرسانی Cloudflare، دکمهٔ Deploy را بزنید؛ تنظیم‌های GitHub باید قبلاً انجام شده باشد.</li></ol><p class="fine">دکمهٔ Deploy از GitHub Actions استفاده می‌کند و فقط وقتی فعال است که مدیر وارد شده و کلید GitHub روی Worker تنظیم باشد.</p><a href="guide.html" target="_blank" rel="noopener noreferrer">باز کردن آموزش ساده</a></article>
-      <article class="card"><h2>تنظیمات اتصال</h2><p class="sub">توکن مدیریت فقط در همین مرورگر و به‌صورت session نگهداری می‌شود.</p><div class="notice">برای جلوگیری از افشای کلیدها، API key ارائه‌دهنده و توکن ربات هرگز به مرورگر فرستاده نمی‌شوند. استقرار عمومی بدون افزودن احراز هویت کاربران و محدودسازی نظرات توصیه نمی‌شود.</div><div id="notice" class="status" style="margin-top:12px"></div></article>
+      <article class="card" id="usage"><h2>مصرف و کش</h2><p class="sub">توکن‌های گزارش‌شده توسط Providerها و تعداد پاسخ‌های استفاده‌شده از کش.</p><div id="usageSummary" class="fine">برای دیدن آمار، به پنل مدیریت وصل شوید.</div></article>
+      <article class="card" id="quickStart"><h2>شروع در چند دقیقه</h2><p class="sub">راهنمای ساده برای راه‌اندازی آزمایشگاه</p><ol style="padding-right:22px"><li>توکن مدیریت را از کسی که Worker را راه‌اندازی کرده بگیرید و بالا وارد کنید.</li><li>در بخش Providerها، نشانی سرویس و کلید API را وارد و مدل را انتخاب کنید.</li><li>در بخش MCP ابزارهای مجاز را متصل کنید یا بدون ابزار ادامه دهید.</li><li>یک فایل JSON/YAML/Markdown وارد کنید یا تعریف ایجنت را بنویسید.</li><li>ایجنت را ذخیره کنید، از فهرست انتخاب کنید و ورودی بدهید.</li><li>برای انتشار، دسترسی ایجنت را عمومی کنید؛ نمونهٔ اجرا را جداگانه منتشر کنید.</li><li>برای بروزرسانی Cloudflare، دکمهٔ Deploy را بزنید؛ تنظیم‌های GitHub باید قبلاً انجام شده باشد.</li></ol><p class="fine">دکمهٔ Deploy از GitHub Actions استفاده می‌کند و فقط وقتی فعال است که مدیر وارد شده و کلید GitHub روی Worker تنظیم باشد.</p><a href="guide.html" target="_blank" rel="noopener noreferrer">باز کردن آموزش ساده</a></article>
+      <article class="card"><h2>تنظیمات اتصال</h2><p class="sub">توکن مدیریت فقط در همین مرورگر و به‌صورت session نگهداری می‌شود.</p><div class="notice">کلید Provider هنگام ثبت از راه HTTPS به Worker فرستاده و پیش از ذخیره رمزگذاری می‌شود؛ توکن ربات در مرورگر قرار نمی‌گیرد. استقرار عمومی بدون افزودن احراز هویت کاربران و محدودسازی نظرات توصیه نمی‌شود.</div><div id="notice" class="status" style="margin-top:12px"></div></article>
     </aside>
   </div>
   <p class="footer">Agent Lab · تنظیمات Provider و اجرای ایجنت در Worker انجام می‌شود؛ مرورگر فقط رابط کاربری است.</p>
@@ -65,7 +80,68 @@
 <script>
 (() => {
   const $ = (id) => document.getElementById(id);
-  const state = { token: sessionStorage.getItem("agentLabToken") || "", agents: [], providers: [], runs: [], schedules: [], selectedRun: null };
+  const state = { token: sessionStorage.getItem("agentLabToken") || "", agents: [], providers: [], mcpServers: [], selectedTools: [], runs: [], schedules: [], selectedRun: null };
+  let locale = { translations: {} };
+  const translationRecords = new WeakMap();
+  let translationObserver;
+  function applyTextTranslation(node) {
+    let record = translationRecords.get(node);
+    if (!record || node.data !== record.last) record = { source: node.data, last: node.data };
+    const text = record.source.trim();
+    const translated = locale.translations[text];
+    if (translated && text) {
+      const start = record.source.match(/^\s*/)[0], end = record.source.match(/\s*$/)[0];
+      const value = `${start}${translated}${end}`;
+      if (node.data !== value) node.data = value;
+      record.last = value;
+    } else {
+      if (node.data !== record.source) node.data = record.source;
+      record.last = record.source;
+    }
+    translationRecords.set(node, record);
+  }
+  function applyAttributeTranslation(element) {
+    const attributes = ["placeholder", "title", "aria-label"];
+    let records = translationRecords.get(element);
+    if (!records || !(records instanceof Map)) records = new Map();
+    for (const attribute of attributes) {
+      if (!element.hasAttribute(attribute)) continue;
+      const current = element.getAttribute(attribute), previous = records.get(attribute);
+      const source = previous && current === previous.last ? previous.source : current;
+      const translated = locale.translations[source];
+      const value = translated || source;
+      element.setAttribute(attribute, value);
+      records.set(attribute, { source, last: value });
+    }
+    translationRecords.set(element, records);
+  }
+  function translateTree(root) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) applyTextTranslation(walker.currentNode);
+    if (root.nodeType === Node.ELEMENT_NODE) {
+      applyAttributeTranslation(root);
+      root.querySelectorAll("*").forEach(applyAttributeTranslation);
+    }
+  }
+  async function setLocale(language) {
+    const response = await fetch(`/locales/${encodeURIComponent(language)}.json`);
+    if (!response.ok) throw new Error(`Could not load locale ${language}.`);
+    locale = await response.json();
+    document.documentElement.lang = language;
+    document.documentElement.dir = locale.direction;
+    translateTree(document.body);
+    if (!translationObserver) {
+      translationObserver = new MutationObserver((changes) => changes.forEach((change) => {
+        if (change.type === "characterData") applyTextTranslation(change.target);
+        else change.addedNodes.forEach((node) => {
+          if (node.nodeType === Node.TEXT_NODE) applyTextTranslation(node);
+          else if (node.nodeType === Node.ELEMENT_NODE) translateTree(node);
+        });
+      }));
+      translationObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
+    }
+    localStorage.setItem("agentLabLocale", language);
+  }
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const toast = (message, error = false) => { const el = $("toast"); el.textContent = message; el.className = `toast${error ? " error" : ""}`; setTimeout(() => el.classList.add("hidden"), 3600); };
   async function api(path, options = {}, admin = false) {
@@ -75,6 +151,13 @@
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(data.error || `HTTP ${response.status}`);
     return data;
+  }
+  function renderUsage(usage) {
+    $("usageSummary").textContent = `اجراها: ${usage.runs} · ورودی: ${usage.input_tokens} توکن · خروجی: ${usage.output_tokens} توکن · پاسخ‌های کش‌شده: ${usage.cache_hits}`;
+  }
+  async function refreshUsage() {
+    const result = await api("/api/usage", {}, true);
+    renderUsage(result.usage);
   }
   function parseScalar(value) {
     const text = value.trim();
@@ -153,6 +236,9 @@
     $("agentList").querySelectorAll("[data-edit]").forEach((b) => b.onclick = () => {
       const a = state.agents.find((x) => x.id === b.dataset.edit); if (!a) return;
       $("agentName").value = a.name; $("agentKind").value = a.kind; $("agentVisibility").value = a.visibility;
+      $("cacheTtl").value = String(a.definition.cacheTtlSeconds || 0);
+      state.selectedTools = a.definition.tools || [];
+      renderMcpTools();
       $("sourceFormat").value = a.source_format || "json";
       $("definition").value = a.source_text || JSON.stringify(a.definition, null, 2);
       $("definition").dataset.editId = a.id; $("workspace").scrollIntoView({ behavior: "smooth" });
@@ -160,7 +246,36 @@
     $("agentList").querySelectorAll("[data-pick]").forEach((b) => b.onclick = () => { $("selectedAgent").value = b.dataset.pick; $("workspace").scrollIntoView({ behavior: "smooth" }); });
   }
   function renderProviders() {
-    $("providerList").innerHTML = state.providers.length ? state.providers.map((p) => `<div class="item"><strong>${esc(p.name)}</strong><p>${esc(p.model)} · ${esc(p.base_url)}</p><p>Secret binding: <code>${esc(p.secret_binding)}</code> · ID: <code>${esc(p.id)}</code></p></div>`).join("") : "Provider ثبت نشده است.";
+    $("providerList").innerHTML = state.providers.length ? state.providers.map((p) => `<div class="item"><strong>${esc(p.name)}</strong><p>${esc(p.model)} · ${esc(p.base_url)}</p><p>${p.has_api_key ? "کلید در Worker رمزگذاری شده است." : `Secret binding قدیمی: ${esc(p.secret_binding)}`} · ID: <code>${esc(p.id)}</code></p></div>`).join("") : "Provider ثبت نشده است.";
+  }
+  function renderMcpTools() {
+    const available = state.mcpServers.flatMap((server) => (server.tools || []).map((tool) => ({ server, tool })));
+    $("mcpToolList").innerHTML = available.length ? available.map(({ server, tool }) => {
+      const selected = state.selectedTools.some((item) => item.serverId === server.id && item.name === tool.name);
+      return `<label class="tool-choice"><input type="checkbox" data-mcp-server="${esc(server.id)}" data-mcp-name="${esc(tool.name)}" ${selected ? "checked" : ""}><span>${esc(server.name)} · ${esc(tool.name)}${tool.description ? ` — ${esc(tool.description)}` : ""}</span></label>`;
+    }).join("") : "ابتدا برای یک سرور MCP روی «بارگذاری ابزارها» بزنید.";
+    $("mcpToolList").querySelectorAll("[data-mcp-server]").forEach((checkbox) => checkbox.onchange = () => {
+      const selected = { serverId: checkbox.dataset.mcpServer, name: checkbox.dataset.mcpName };
+      state.selectedTools = state.selectedTools.filter((item) => item.serverId !== selected.serverId || item.name !== selected.name);
+      if (checkbox.checked) state.selectedTools.push(selected);
+    });
+  }
+  function renderMcpServers() {
+    $("mcpServerList").innerHTML = state.mcpServers.length ? state.mcpServers.map((server) => `<div class="item"><strong>${esc(server.name)}</strong><p>${esc(server.url)}</p><button data-load-mcp="${esc(server.id)}">بارگذاری ابزارها</button>${server.error ? `<p class="bad">${esc(server.error)}</p>` : ""}${server.tools?.length ? `<p>${server.tools.length} ابزار پیدا شد.</p>` : ""}</div>`).join("") : '<p class="fine">هنوز سرور MCP اضافه نشده است.</p>';
+    $("mcpServerList").querySelectorAll("[data-load-mcp]").forEach((button) => button.onclick = async () => {
+      try {
+        const server = state.mcpServers.find((item) => item.id === button.dataset.loadMcp);
+        const result = await api(`/api/mcp/servers/${encodeURIComponent(server.id)}/tools`, {}, true);
+        server.tools = result.tools;
+        server.error = "";
+        renderMcpServers(); renderMcpTools();
+        toast(`${result.tools.length} ابزار MCP بارگذاری شد.`);
+      } catch (error) {
+        const server = state.mcpServers.find((item) => item.id === button.dataset.loadMcp);
+        if (server) server.error = error.message;
+        renderMcpServers(); toast(error.message, true);
+      }
+    });
   }
   async function loadPublic() {
     try {
@@ -193,9 +308,12 @@
   async function loadAdmin() {
     if (!state.token) { $("connection").textContent = "عمومی"; return; }
     try {
-      const [agents, providers, runs, schedules] = await Promise.all([api("/api/agents", {}, true), api("/api/providers", {}, true), api("/api/runs", {}, true), api("/api/schedules", {}, true)]);
-      state.agents = agents.agents; state.providers = providers.providers; state.runs = runs.runs; state.schedules = schedules.schedules;
-      renderAgents(); renderProviders(); renderRuns(); renderSchedules(); $("connection").textContent = "مدیریت متصل";
+      const [agents, providers, mcp, runs, schedules, usage] = await Promise.all([api("/api/agents", {}, true), api("/api/providers", {}, true), api("/api/mcp/servers", {}, true), api("/api/runs", {}, true), api("/api/schedules", {}, true), api("/api/usage", {}, true)]);
+      state.agents = agents.agents; state.providers = providers.providers; state.mcpServers = mcp.servers; state.runs = runs.runs; state.schedules = schedules.schedules;
+      renderAgents(); renderProviders(); renderRuns(); renderSchedules();
+      renderMcpServers(); renderMcpTools();
+      renderUsage(usage.usage);
+      $("connection").textContent = "مدیریت متصل";
     } catch (error) { $("connection").textContent = "توکن نامعتبر"; $("notice").textContent = error.message; }
   }
   function renderSchedules() {
@@ -241,17 +359,55 @@
     state.token = $("adminToken").value.trim(); sessionStorage.setItem("agentLabToken", state.token); await loadAdmin();
   };
   $("adminToken").value = state.token;
+  $("languageSelector").value = localStorage.getItem("agentLabLocale") || "fa";
+  $("languageSelector").onchange = () => setLocale($("languageSelector").value).catch((error) => toast(error.message, true));
   $("providerForm").onsubmit = async (event) => {
     event.preventDefault(); if (!requireAdmin()) return;
     try {
-      const data = await api("/api/providers", { method: "POST", body: JSON.stringify({ name: $("providerName").value, model: $("providerModel").value, baseUrl: $("providerUrl").value, secretBinding: $("secretBinding").value }) }, true);
+      const data = await api("/api/providers", { method: "POST", body: JSON.stringify({ name: $("providerName").value, model: $("providerModel").value, baseUrl: $("providerUrl").value, apiKey: $("providerApiKey").value }) }, true);
       $("providerForm").reset(); toast(`Provider ذخیره شد؛ شناسه: ${data.id}`); await loadAdmin();
     } catch (error) { toast(error.message, true); }
+  };
+  $("mcpForm").onsubmit = async (event) => {
+    event.preventDefault(); if (!requireAdmin()) return;
+    try {
+      const result = await api("/api/mcp/servers", {
+        method: "POST",
+        body: JSON.stringify({ name: $("mcpName").value, url: $("mcpUrl").value, apiKey: $("mcpApiKey").value }),
+      }, true);
+      state.mcpServers.unshift({
+        id: result.id, name: $("mcpName").value, url: $("mcpUrl").value,
+        tools: result.tools, error: "",
+      });
+      $("mcpForm").reset(); renderMcpServers(); renderMcpTools();
+      toast(`اتصال MCP برقرار شد؛ ${result.tools.length} ابزار پیدا شد.`);
+    } catch (error) { toast(error.message, true); }
+  };
+  $("loadProviderModels").onclick = async () => {
+    if (!requireAdmin()) return;
+    const button = $("loadProviderModels");
+    button.disabled = true;
+    try {
+      const result = await api("/api/providers/models", {
+        method: "POST",
+        body: JSON.stringify({ baseUrl: $("providerUrl").value, apiKey: $("providerApiKey").value }),
+      }, true);
+      $("providerModels").innerHTML = '<option value="">انتخاب مدل پیدا شده</option>' +
+        result.models.map((model) => `<option value="${esc(model)}">${esc(model)}</option>`).join("");
+      if (!result.models.length) toast("مدلی از این سرویس دریافت نشد؛ شناسه را دستی وارد کنید.", true);
+      else toast(`${result.models.length} مدل پیدا شد.`);
+    } catch (error) { toast(error.message, true); }
+    finally { button.disabled = false; }
+  };
+  $("providerModels").onchange = () => {
+    if ($("providerModels").value) $("providerModel").value = $("providerModels").value;
   };
   $("saveAgent").onclick = async () => {
     if (!requireAdmin()) return;
     try {
       const raw = $("definition").value, format = $("sourceFormat").value, definition = parseDefinition(raw, format);
+      definition.cacheTtlSeconds = Number($("cacheTtl").value);
+      definition.tools = state.selectedTools;
       const payload = { id: $("definition").dataset.editId || undefined, name: $("agentName").value || definition.name, kind: $("agentKind").value, visibility: $("agentVisibility").value, sourceFormat: format, sourceText: raw, definition };
       const result = await api("/api/agents", { method: "POST", body: JSON.stringify(payload) }, true);
       $("definition").dataset.editId = result.id; toast("تعریف ذخیره شد."); await loadAdmin(); await loadPublic();
@@ -266,6 +422,7 @@
       const run = await api("/api/run", { method: "POST", body: JSON.stringify({ agentId, input }) }, true);
       state.runs.unshift(run); $("runStatus").textContent = "اجرا تکمیل شد."; $("output").textContent = run.output; $("outputLabel").textContent = `${run.status} · ${run.id}`;
       $("logs").textContent = JSON.stringify(run.logs, null, 2); $("preview").srcdoc = run.output; renderRuns();
+      refreshUsage().catch((error) => { $("usageSummary").textContent = `آمار مصرف بارگذاری نشد: ${error.message}`; });
     } catch (error) { $("runStatus").textContent = error.message; toast(error.message, true); await loadAdmin(); }
   };
   $("scheduleAgent").onclick = async () => {
@@ -299,6 +456,7 @@
   $("dropZone").ondrop = (event) => { event.preventDefault(); $("dropZone").classList.remove("over"); loadFile(event.dataTransfer.files[0]); };
   document.querySelectorAll(".nav button").forEach((button) => button.onclick = () => $(button.dataset.target).scrollIntoView({ behavior: "smooth" }));
   loadPublic(); if (state.token) loadAdmin();
+  setLocale($("languageSelector").value).catch((error) => { $("notice").textContent = error.message; });
 })();
 </script>
 </body>
