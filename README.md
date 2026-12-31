@@ -1,10 +1,15 @@
 # Agent Lab
 
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/shiraziai-1405/agent-lab)
+
 Agent Lab is a small, configurable AI-agent workbench. The UI is a single HTML file; a Cloudflare Worker provides the API and D1 persists providers, agent definitions, runs, schedules, and public feedback.
 
 ## What is included
 
-- Add OpenAI-compatible providers by URL, model, and a Cloudflare secret binding name. API keys are never entered into or returned by the UI.
+- Add OpenAI-compatible providers by URL, discover models, and save API keys encrypted at rest.
+- Connect allowlisted MCP servers and select individual tools for each agent.
+- Configure response caching and review reported token totals and cache hits.
+- Load UI translations from external locale JSON files under `public/locales`.
 - Create/import/export agent definitions as JSON, YAML (the supported YAML subset is documented in the starter), or Markdown with front matter.
 - Run prompt-based agents and sequential prompt workflows; inspect status, output, errors, and logs.
 - Publish agents to a small public directory, where visitors can leave a comment and an optional promotional link.
@@ -16,40 +21,37 @@ Agent Lab is a small, configurable AI-agent workbench. The UI is a single HTML f
 
 This is an initial deployable foundation, not a hosted multi-tenant SaaS: the admin bearer token is shared by operators, and public comments do not yet have accounts, moderation, or rate limiting. Do not expose the admin token. Add an authentication/abuse-control layer before opening a public production deployment.
 
-## Deploy to Cloudflare
+## Deploy to Cloudflare (visual setup)
 
-Requirements: Node.js/npm and a Cloudflare account with Workers, D1, and Wrangler access.
+1. Select **Deploy to Cloudflare** above and sign in to Cloudflare. Cloudflare opens the repository deployment flow; review the requested resources and start the deployment.
+2. In the Cloudflare dashboard, create a D1 database named `agent-lab-db` and bind it to the Worker as `DB`. Set its database ID in the deployment configuration. In GitHub **Settings → Secrets and variables → Actions**, add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, then run **Deploy Agent Lab** from **Actions** to apply all D1 migrations and deploy. This keeps Wrangler migration history consistent; do not apply migration SQL manually in the D1 console.
+3. In **Workers & Pages → your Worker → Settings → Variables and Secrets**, add `ADMIN_TOKEN` and `PROVIDER_ENCRYPTION_KEY` as secrets. Use a long, randomly generated value for each. Set `PROVIDER_HOST_ALLOWLIST` and `MCP_HOST_ALLOWLIST` as variables to exact trusted hostnames, separated by commas.
+4. Open the deployed Worker URL and use the panel to connect providers, add models, and create agents. Provider API keys are encrypted by the Worker before they are stored in D1; they are not returned to the browser or stored in source files.
 
-1. Install Wrangler locally: `npm install --save-dev wrangler`.
-2. Create the D1 database: `npx wrangler d1 create agent-lab-db`. Copy its database ID into `wrangler.toml` at `database_id`.
-3. Apply the schema: `npx wrangler d1 migrations apply agent-lab-db --remote`.
-4. Configure provider hosts as an exact comma-separated hostname allowlist, e.g. `api.example.ai`. This is a security boundary: only allow hosts you control or trust.
-5. Add secrets:
-   - `npx wrangler secret put ADMIN_TOKEN`
-   - For each provider, create a secret binding name of your choice, such as `OPENAI_API_KEY`: `npx wrangler secret put OPENAI_API_KEY`
-   - Optional Telegram: `npx wrangler secret put TELEGRAM_BOT_TOKEN` and `npx wrangler secret put TELEGRAM_WEBHOOK_SECRET`
-6. Deploy: `npx wrangler deploy`.
+The Cloudflare button opens the visual deployment flow; account authorization and initial D1 setup still require confirmation. GitHub Actions applies D1 migrations and deploys the Worker after its two Cloudflare secrets are configured. No terminal is needed for the documented setup. The in-app Deploy button dispatches that same workflow.
 
-To deploy on each push to `main`, add GitHub repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. The included GitHub Actions workflow applies D1 migrations and deploys the Worker. Set `PROVIDER_HOST_ALLOWLIST` in `wrangler.toml` or the Cloudflare Worker settings before adding providers.
+The UI locale selector loads `public/locales/<language>.json`; add a locale file and translations there to extend the language list.
 
-For the in-app Deploy button, configure `GITHUB_OWNER`, `GITHUB_REPO`, and `GITHUB_WORKFLOW_FILE` as Worker variables and add the `GITHUB_DEPLOY_TOKEN` Worker secret with repository Actions write permission. The button dispatches the configured workflow on `main`; check the GitHub Actions page for the final deployment result.
+To enable the in-app Deploy button, add the Worker variables `GITHUB_OWNER`, `GITHUB_REPO`, and `GITHUB_WORKFLOW_FILE`, plus a `GITHUB_DEPLOY_TOKEN` secret with Actions write access to this repository. This is optional; the Cloudflare README button is the first-deployment entry point.
 
 Persian setup instructions are in [`README.fa.md`](README.fa.md). The deployed UI also includes a short end-user guide at `/guide.html`.
 
-The D1 database ID and secrets are intentionally not committed. Configure the listed Worker variables in Wrangler for your deployment. Provider URLs must use HTTPS and match the exact host allowlist.
+The D1 database ID and secrets are intentionally not committed. Configure the listed Worker variables in Cloudflare dashboard settings for your deployment. Provider URLs must use HTTPS and match the exact host allowlist.
 
 ## Configure a provider and agent
 
-Open the deployed Worker URL. Enter the `ADMIN_TOKEN` in the UI's admin-token field. Add a provider using an HTTPS base URL (usually ending in `/v1`), model, and the secret binding name you created with Wrangler.
+Open the deployed Worker URL. Enter the `ADMIN_TOKEN` in the UI's admin-token field. Add a provider using an HTTPS base URL (usually ending in `/v1`), load its available models, select one, and enter its API key. The key is encrypted at rest using `PROVIDER_ENCRYPTION_KEY`.
 
-Import a definition, or use this JSON shape:
+Import a definition, or use this JSON shape. `cacheTtlSeconds` is optional (0-86400). Tool references are selected in the UI after connecting MCP servers:
 
 ```json
 {
   "name": "HTML assistant",
   "providerId": "replace-with-provider-id",
   "prompt": "Answer the request and return a complete HTML document. Request: {{input}}",
-  "outputFormat": "html"
+  "outputFormat": "html",
+  "cacheTtlSeconds": 300,
+  "tools": [{ "serverId": "replace-with-mcp-server-id", "name": "tool_name" }]
 }
 ```
 

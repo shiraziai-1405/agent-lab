@@ -1,107 +1,64 @@
 # آزمایشگاه ایجنت (Agent Lab)
 
+[![استقرار روی Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/shiraziai-1405/agent-lab)
+
 یک محیط کوچک برای ساخت ایجنت‌های هوش مصنوعی، اجرای آن‌ها و دیدن نتیجه. صفحهٔ برنامه تقریباً همه‌اش یک فایل HTML است؛ Worker کارهای امن سمت سرور را انجام می‌دهد و D1 اطلاعات را نگه می‌دارد.
 
 ## اول از همه: این برنامه چه کار می‌کند؟
 
-- وصل کردن مدل‌های سازگار با API استاندارد OpenAI، بدون گذاشتن رمز در کد یا مرورگر.
+- اتصال سرویس‌های سازگار با API استاندارد OpenAI، دریافت فهرست مدل و رمزگذاری کلید در Worker.
 - ساخت ایجنت و ورک‌فلو با فایل‌های JSON، YAML یا Markdown.
 - کشیدن و رها کردن فایل تعریف داخل صفحه.
 - اجرای ایجنت، دیدن نتیجه، لاگ و خطا.
 - دانلود خروجی HTML یا انتشار آن در بخش نمونه‌ها.
 - عمومی کردن ایجنت، گرفتن نظر و نمایش لینک تبلیغاتی.
 - زمان‌بندی اجرا و متوقف کردن زمان‌بندی.
+- اتصال MCP و انتخاب ابزارهای مجاز هر ایجنت.
+- تنظیم کش پاسخ و مشاهدهٔ توکن‌های گزارش‌شده و تعداد cache hit.
+- بارگذاری ترجمهٔ رابط از فایل‌های JSON در `public/locales`.
 - اتصال ربات تلگرام.
 - درخواست Deploy به Cloudflare از دکمهٔ بالای صفحه.
 
 > نسخهٔ فعلی برای یک مدیر یا گروه کوچک ساخته شده است. نظرهای عمومی هنوز حساب کاربری، تأیید مدیر و محدودکنندهٔ تعداد درخواست ندارند. برای سایت عمومی و پرترافیک، اول این امکانات امنیتی را اضافه کنید.
 
-## راه‌اندازی خیلی ساده
+## راه‌اندازی دیداری روی Cloudflare
 
-برای راه‌اندازی اولیه به حساب GitHub، حساب Cloudflare و Node.js نیاز دارید. بهتر است یک بزرگسال یا مدیر فنی این مرحله را انجام دهد؛ بعد از آن کاربر فقط با صفحهٔ فارسی برنامه کار می‌کند.
+۱. دکمهٔ بالای همین صفحه را بزنید، وارد Cloudflare شوید و دسترسی‌های درخواست‌شده را تأیید کنید. Cloudflare صفحهٔ استقرار همین مخزن را باز می‌کند.
 
-### ۱) ساخت دیتابیس Cloudflare
+۲. در داشبورد Cloudflare یک D1 به نام `agent-lab-db` بسازید و آن را با نام `DB` به Worker وصل کنید. شناسهٔ دیتابیس را در تنظیمات deployment وارد کنید. سپس در GitHub به **Settings → Secrets and variables → Actions** بروید و `CLOUDFLARE_API_TOKEN` و `CLOUDFLARE_ACCOUNT_ID` را به‌عنوان secret اضافه کنید. از تب **Actions**، workflow با نام **Deploy Agent Lab** را اجرا کنید تا migrationها به‌ترتیب اعمال و Worker deploy شود. SQL migrationها را دستی در D1 Console اجرا نکنید تا تاریخچهٔ migrationها هماهنگ بماند.
 
-در پوشهٔ پروژه، ترمینال را باز کنید و این دستورها را بزنید:
+۳. در **Workers & Pages → Worker → Settings → Variables and Secrets** این موارد را اضافه کنید:
 
-```bash
-npm install --save-dev wrangler
-npx wrangler login
-npx wrangler d1 create agent-lab-db
-```
+| نام | نوع | توضیح |
+|---|---|---|
+| `ADMIN_TOKEN` | Secret | رمز طولانی ورود به پنل |
+| `PROVIDER_ENCRYPTION_KEY` | Secret | مقدار تصادفی و محرمانه برای رمزگذاری کلیدهای Provider |
+| `PROVIDER_HOST_ALLOWLIST` | Variable | نام میزبان‌های مجاز، جداشده با کاما؛ نمونه: `api.example.com` |
+| `MCP_HOST_ALLOWLIST` | Variable | نام میزبان‌های مجاز MCP، جداشده با کاما |
 
-Cloudflare یک شناسهٔ دیتابیس نشان می‌دهد. آن شناسه را در فایل `wrangler.toml` جایگزین این متن کنید:
+۴. آدرس Worker را باز کنید، با `ADMIN_TOKEN` وارد شوید و Provider، اتصال MCP و ایجنت را از پنل بسازید. کلیدها فقط از راه HTTPS به Worker فرستاده می‌شوند و پیش از ذخیره در D1 با AES-GCM رمزگذاری می‌شوند.
 
-```toml
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
-```
+دکمهٔ Cloudflare پنل استقرار را باز می‌کند؛ تأیید حساب و تنظیم اولیهٔ D1 و secrets همچنان در داشبورد لازم است. برای مسیر توضیح‌داده‌شده ترمینال لازم نیست. دکمهٔ Deploy داخل برنامه، در صورت تنظیم جداگانهٔ GitHub Actions، برای redeployهای بعدی قابل استفاده است.
 
-در همان فایل، این تنظیم‌ها را با اطلاعات خودتان پر کنید:
+زبان رابط از انتخابگر بالای صفحه عوض می‌شود. برای افزودن زبان، فایل JSON آن را در `public/locales` بسازید و عبارت‌ها را در همان فایل ترجمه کنید.
 
-```toml
-[vars]
-PROVIDER_HOST_ALLOWLIST = "نام-هاست-مدل-شما"
-GITHUB_OWNER = "نام-کاربری-گیتهاب"
-GITHUB_REPO = "نام-مخزن"
-GITHUB_WORKFLOW_FILE = "deploy.yml"
-TELEGRAM_AGENT_ID = ""
-```
-
-`PROVIDER_HOST_ALLOWLIST` فقط نام میزبان است، نه آدرس کامل؛ مثلاً اگر آدرس مدل `https://api.example.com/v1` است، مقدار میزبان `api.example.com` خواهد بود. این محدودیت برای جلوگیری از درخواست به آدرس‌های ناامن است.
-
-### ۲) ساخت رمزهای امن
-
-این دستورها را یکی‌یکی اجرا کنید. هر بار که Wrangler درخواست کرد، مقدار را وارد کنید. رمزها در فایل‌های پروژه ذخیره نمی‌شوند.
-
-```bash
-npx wrangler secret put ADMIN_TOKEN
-npx wrangler secret put GITHUB_DEPLOY_TOKEN
-```
-
-- `ADMIN_TOKEN`: یک رمز طولانی و غیرقابل‌حدس بسازید. با این رمز وارد پنل می‌شوید.
-- `GITHUB_DEPLOY_TOKEN`: یک Fine-grained token برای همین مخزن بسازید و دسترسی **Actions: Read and write** بدهید. این کلید فقط برای اجرای دستی workflow استفاده می‌شود.
-
-برای هر سرویس هوش مصنوعی که می‌خواهید اضافه کنید، یک secret جدا بسازید. نامش باید حروف بزرگ و زیرخط داشته باشد:
-
-```bash
-npx wrangler secret put MY_PROVIDER_KEY
-```
-
-وقتی Wrangler سؤال کرد، API key همان سرویس را وارد کنید. خود API key را در فرم وب ننویسید.
-
-### ۳) اجازهٔ Deploy به GitHub Actions
-
-در GitHub، داخل مخزن بروید به **Settings → Secrets and variables → Actions → New repository secret** و این دو secret را بسازید:
-
-| نام | مقدار |
-|---|---|
-| `CLOUDFLARE_API_TOKEN` | توکن Cloudflare با دسترسی deploy کردن Worker و تغییر D1 |
-| `CLOUDFLARE_ACCOUNT_ID` | شناسهٔ حساب Cloudflare |
-
-این دو مقدار با `GITHUB_DEPLOY_TOKEN` فرق دارند: اولی‌ها برای GitHub Actions هستند تا به Cloudflare وصل شوند؛ سومی در Worker است تا دکمهٔ برنامه بتواند workflow گیت‌هاب را اجرا کند.
-
-### ۴) اولین Deploy
-
-اولین بار از ترمینال اجرا کنید:
-
-```bash
-npx wrangler d1 migrations apply agent-lab-db --remote
-npx wrangler deploy
-```
-
-آدرس Worker را باز کنید و `ADMIN_TOKEN` را در بالای صفحه وارد کنید. بعد از این، دکمهٔ **Deploy به Cloudflare** در خود برنامه می‌تواند GitHub Actions را اجرا کند. وقتی پیام «درخواست فرستاده شد» را دیدید، نتیجهٔ نهایی را در تب **Actions** مخزن GitHub بررسی کنید.
-
-هر بار کدی را به شاخهٔ `main` بفرستید هم workflow به‌طور خودکار اجرا می‌شود.
+برای فعال کردن دکمهٔ Deploy داخل برنامه، متغیرهای Worker با نام‌های `GITHUB_OWNER`، `GITHUB_REPO` و `GITHUB_WORKFLOW_FILE` و secret به‌نام `GITHUB_DEPLOY_TOKEN` با دسترسی Actions: write لازم است. این تنظیم اختیاری است؛ دکمهٔ README برای شروع استقرار است.
 
 ## استفادهٔ روزمره
 
 ### افزودن مدل
 
-1. در برنامه، بخش **Providerها** را باز کنید.
-2. یک اسم دلخواه، شناسهٔ مدل، آدرس HTTPS و نام secret را بنویسید.
-3. نام secret همان چیزی است که قبلاً با `wrangler secret put` ساخته‌اید، نه خود کلید.
-4. دکمهٔ «افزودن Provider» را بزنید.
-5. شناسهٔ Provider نمایش داده می‌شود. آن را برای تعریف ایجنت کپی کنید.
+۱. در برنامه، بخش **Providerها** را باز کنید و نام و Base URL سرویس را وارد کنید.
+۲. کلید API را در کادر امن وارد کنید و **بارگذاری مدل‌ها** را بزنید؛ اگر فهرست مدل دریافت نشد، شناسهٔ مدل را دستی وارد کنید.
+۳. **افزودن Provider** را بزنید. شناسهٔ نمایش‌داده‌شده را برای تعریف ایجنت استفاده کنید.
+
+### اتصال ابزارهای MCP
+
+در تب **اتصال MCP** نام سرور، آدرس HTTPS و در صورت نیاز توکن دسترسی را وارد کنید. میزبان باید در `MCP_HOST_ALLOWLIST` باشد. پس از اتصال، در فرم ایجنت ابزارهای مجاز را انتخاب کنید. فقط ابزارهای انتخاب‌شده به مدل معرفی می‌شوند. اجرای ابزار به سرور MCP انتخاب‌شده ارسال می‌شود.
+
+### مصرف و کش
+
+در تنظیم ایجنت، مدت‌زمان کش را انتخاب کنید یا آن را خاموش بگذارید. ورودی مشابه برای همان تعریف و همان Provider، تا پایان TTL از کش D1 پاسخ می‌گیرد. بخش **مصرف و کش** تعداد توکن‌هایی را که Provider گزارش کرده و تعداد پاسخ‌های کش‌شده را نشان می‌دهد؛ قیمت پولی تخمین زده نمی‌شود چون تعرفهٔ Providerها متفاوت است.
 
 ### ساخت یک ایجنت
 
@@ -143,31 +100,18 @@ npx wrangler deploy
 - برای انتشار خروجی اجرا، در بخش اجراها روی «انتشار نمونه» بزنید. خروجی در فهرست عمومی نمایش داده می‌شود.
 - خروجی HTML را می‌توان دانلود کرد؛ پیش‌نمایش داخل قاب محدودشده باز می‌شود.
 
-## وصل کردن ربات تلگرام
+## تلگرام
 
-1. از BotFather یک ربات بسازید.
-2. توکن ربات را امن نگه دارید و ثبت کنید:
-
-   ```bash
-   npx wrangler secret put TELEGRAM_BOT_TOKEN
-   npx wrangler secret put TELEGRAM_WEBHOOK_SECRET
-   ```
-
-3. در `wrangler.toml` مقدار `TELEGRAM_AGENT_ID` را شناسهٔ ایجنت موردنظر بگذارید و دوباره deploy کنید.
-4. در تنظیم webhook تلگرام از این آدرس استفاده کنید:
-
-   `https://آدرس-worker-شما/api/telegram/webhook`
-
-5. مقدار webhook secret که به تلگرام می‌دهید باید با `TELEGRAM_WEBHOOK_SECRET` یکی باشد.
+اتصال تلگرام هنوز از پنل کاربر قابل پیکربندی نیست. مدیر باید `TELEGRAM_BOT_TOKEN` و `TELEGRAM_WEBHOOK_SECRET` را در صفحهٔ Variables and Secrets کلادفلر، و شناسهٔ ایجنت را در متغیر `TELEGRAM_AGENT_ID` تنظیم کند. webhook تلگرام باید به `https://آدرس-worker-شما/api/telegram/webhook` اشاره کند.
 
 ## اگر چیزی کار نکرد
 
-- **دکمهٔ Deploy خطا می‌دهد:** بررسی کنید secretهای GitHub برای Cloudflare ثبت شده باشند و `GITHUB_OWNER`، `GITHUB_REPO`، `GITHUB_WORKFLOW_FILE` و secret `GITHUB_DEPLOY_TOKEN` درست باشند. سپس نتیجهٔ کامل را در GitHub → **Actions** ببینید.
+- **دکمهٔ Deploy داخل برنامه خطا می‌دهد:** بررسی کنید `GITHUB_OWNER`، `GITHUB_REPO`، `GITHUB_WORKFLOW_FILE` و secret `GITHUB_DEPLOY_TOKEN` تنظیم شده باشند. سپس نتیجهٔ کامل را در GitHub → **Actions** ببینید.
 - **Provider اضافه نمی‌شود:** نام میزبان آدرس HTTPS باید دقیقاً در `PROVIDER_HOST_ALLOWLIST` باشد.
-- **کلید Provider پیدا نمی‌شود:** نام binding فرم باید دقیقاً با نامی که به `wrangler secret put` داده‌اید یکی باشد.
+- **کلید Provider کار نمی‌کند:** `PROVIDER_ENCRYPTION_KEY` را در secrets کلادفلر بررسی کنید؛ میزبان Provider هم باید در `PROVIDER_HOST_ALLOWLIST` باشد.
 - **توکن مدیریت پذیرفته نمی‌شود:** مقدار Cloudflare secret به نام `ADMIN_TOKEN` را بررسی کنید.
 - **ایجنت اجرا نمی‌شود:** مطمئن شوید شناسهٔ Provider در تعریف ایجنت درست است و مدل انتخابی در سرویس شما وجود دارد.
 
 ## نکتهٔ حریم خصوصی
 
-مقدار کلید مدل، توکن تلگرام و توکن GitHub را در چت عمومی، فایل‌های مخزن یا فرم‌های سایت قرار ندهید. کلیدهای خصوصی فقط در Cloudflare Worker Secrets نگهداری می‌شوند.
+مقدار کلید مدل را فقط در فرم Provider پنل وارد کنید؛ Worker آن را با AES-GCM رمزگذاری می‌کند و مقدار خام را در D1 ذخیره نمی‌کند. توکن‌های مدیریت، رمزگذاری و تلگرام را در چت عمومی یا فایل‌های مخزن قرار ندهید.
