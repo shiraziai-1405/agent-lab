@@ -175,6 +175,38 @@ async function route(request, env) {
   if (path === "/api/health" && method === "GET") return json({ ok: true, service: "agent-lab" });
   if (path === "/api/telegram/webhook" && method === "POST") return handleTelegram(request, env);
 
+  if (path === "/api/deploy" && method === "POST") {
+    const denied = adminRequired(request, env);
+    if (denied) return denied;
+    const owner = safeText(env.GITHUB_OWNER, 39);
+    const repo = safeText(env.GITHUB_REPO, 100);
+    const workflow = safeText(env.GITHUB_WORKFLOW_FILE || "deploy.yml", 100);
+    if (!env.GITHUB_DEPLOY_TOKEN) return json({ error: "GITHUB_DEPLOY_TOKEN is not configured on the Worker." }, 503);
+    if (!/^[A-Za-z0-9-]+$/.test(owner) || !/^[A-Za-z0-9_.-]+$/.test(repo) || !/^[A-Za-z0-9_.-]+$/.test(workflow)) {
+      return json({ error: "Configure valid GITHUB_OWNER, GITHUB_REPO, and GITHUB_WORKFLOW_FILE Worker variables." }, 503);
+    }
+    const response = await fetch(
+      `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/actions/workflows/${encodeURIComponent(workflow)}/dispatches`,
+      {
+        method: "POST",
+        redirect: "error",
+        headers: {
+          accept: "application/vnd.github+json",
+          authorization: `Bearer ${env.GITHUB_DEPLOY_TOKEN}`,
+          "content-type": "application/json",
+          "user-agent": "Agent-Lab",
+          "x-github-api-version": "2022-11-28",
+        },
+        body: JSON.stringify({ ref: "main" }),
+      },
+    );
+    if (!response.ok) {
+      const details = await response.json().catch(() => null);
+      return json({ error: safeText(details?.message, 400) || `GitHub returned HTTP ${response.status}.` }, 502);
+    }
+    return json({ accepted: true, workflow, ref: "main" }, 202);
+  }
+
   if (path === "/api/agents" && method === "GET") {
     const admin = isAdmin(request, env);
     const query = admin
@@ -253,6 +285,27 @@ async function route(request, env) {
       "SELECT id, agent_id, status, input, output, error, published, logs_json, created_at, finished_at FROM runs ORDER BY created_at DESC LIMIT 50",
     ).all();
     return json({ runs: result.results.map((run) => ({ ...run, logs: JSON.parse(run.logs_json), logs_json: undefined })) });
+  }
+
+  if (path === "/api/schedules" && method === "GET") {
+    const denied = adminRequired(request, env);
+    if (denied) return denied;
+    const result = await env.DB.prepare(
+      `SELECT s.id, s.agent_id, a.name AS agent_name, s.input, s.interval_minutes,
+       s.enabled, s.next_run_at, s.created_at FROM schedules s
+       JOIN agents a ON a.id = s.agent_id ORDER BY s.created_at DESC LIMIT 100`,
+    ).all();
+    return json({ schedules: result.results });
+  }
+
+  const scheduleIdMatch = path.match(/^\/api\/schedules\/([A-Za-z0-9_-]+)$/);
+  if (scheduleIdMatch && method === "DELETE") {
+    const denied = adminRequired(request, env);
+    if (denied) return denied;
+    const schedule = await env.DB.prepare("SELECT id FROM schedules WHERE id = ?").bind(scheduleIdMatch[1]).first();
+    if (!schedule) return json({ error: "Schedule not found." }, 404);
+    await env.DB.prepare("UPDATE schedules SET enabled = 0 WHERE id = ?").bind(schedule.id).run();
+    return json({ id: schedule.id, enabled: false });
   }
 
   if (path === "/api/samples" && method === "GET") {

@@ -8,6 +8,10 @@ binding = "ASSETS"
 
 [vars]
 PROVIDER_HOST_ALLOWLIST = ""
+GITHUB_OWNER = ""
+GITHUB_REPO = ""
+GITHUB_WORKFLOW_FILE = "deploy.yml"
+TELEGRAM_AGENT_ID = ""
 
 [triggers]
 crons = ["* * * * *"]

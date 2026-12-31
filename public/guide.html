@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>آموزش ساده Agent Lab</title>
+  <style>
+    body{max-width:820px;margin:32px auto;padding:0 20px;background:#0b1020;color:#e5eaf3;font:16px/1.9 system-ui,sans-serif}
+    article{background:#131b2d;border:1px solid #28344b;border-radius:16px;padding:24px}
+    h1,h2{line-height:1.5}h2{font-size:19px;margin-top:26px}a{color:#aab8ff}code,pre{direction:ltr;text-align:left;background:#0b1220;border-radius:8px}code{padding:2px 6px}pre{padding:14px;overflow:auto}li{margin:8px 0}.note{border-right:4px solid #8b9cff;padding:8px 12px;background:#1a2540}
+  </style>
+</head>
+<body>
+<article>
+  <a href="/">بازگشت به برنامه</a>
+  <h1>آموزش ساده Agent Lab</h1>
+  <p>ایجنت مثل یک دستیار کوچک است: شما یک دستور به او می‌دهید، او با مدل هوش مصنوعی جواب می‌دهد. برای ساختنش لازم نیست برنامه‌نویس باشید؛ فقط یک Provider بسازید و یک تعریف کوتاه وارد کنید.</p>
+  <p class="note">اگر برنامه هنوز نصب نشده، مدیر باید اول راهنمای کامل <code>README.fa.md</code> را در مخزن بخواند و Cloudflare و GitHub را تنظیم کند.</p>
+  <h2>قدم ۱: وارد پنل شوید</h2>
+  <p>رمز مدیریت را در کادر بالای صفحه بنویسید و دکمهٔ «اتصال» را بزنید. این رمز باید از مدیر گرفته شود؛ آن را برای دیگران نفرستید.</p>
+  <h2>قدم ۲: مدل را وصل کنید</h2>
+  <ol>
+    <li>در بخش «Providerها» یک اسم دلخواه برای سرویس بنویسید.</li>
+    <li>شناسهٔ مدل و نشانی HTTPS آن را وارد کنید. میزبان نشانی باید از قبل در فهرست مجاز Cloudflare باشد.</li>
+    <li>نام secret را وارد کنید، مثلاً <code>MY_PROVIDER_KEY</code>. خود کلید را در سایت ننویسید.</li>
+    <li>«افزودن Provider» را بزنید و شناسه‌ای که نمایش داده می‌شود را کپی کنید.</li>
+  </ol>
+  <h2>قدم ۳: ایجنت بسازید</h2>
+  <p>این نمونه را در کادر تعریف وارد کنید. به‌جای متن شناسه، شناسهٔ Provider خودتان را بگذارید:</p>
+  <pre>{
+  "name": "دستیار من",
+  "providerId": "شناسه Provider را اینجا بگذارید",
+  "prompt": "به درخواست کاربر پاسخ بده: {{input}}",
+  "outputFormat": "text"
+}</pre>
+  <p>اسم ایجنت را هم در فرم بنویسید و «ذخیره تعریف» را بزنید. می‌توانید به‌جای تایپ، یک فایل JSON، YAML یا Markdown را روی قسمت بارگذاری فایل بکشید.</p>
+  <h2>قدم ۴: ایجنت را امتحان کنید</h2>
+  <p>از فهرست ایجنت‌ها، ایجنت خود را انتخاب کنید. یک درخواست بنویسید و «اجرای ایجنت» را بزنید. جواب، لاگ و خطاها در بخش اجراها دیده می‌شوند.</p>
+  <h2>قدم ۵: زمان‌بندی یا انتشار</h2>
+  <ul>
+    <li>برای اجرای دوره‌ای، فاصله را به دقیقه بنویسید و «ثبت زمان‌بندی» را بزنید. از همان بخش می‌توانید برنامه را متوقف کنید.</li>
+    <li>برای نمایش ایجنت به دیگران، دسترسی‌اش را «عمومی» کنید.</li>
+    <li>برای نمایش یک جواب نمونه، اجرای موفق را انتخاب و «انتشار نمونه» را بزنید.</li>
+    <li>برای دریافت فایل HTML از دکمهٔ «دانلود HTML» استفاده کنید.</li>
+  </ul>
+  <h2>آپدیت کردن برنامه</h2>
+  <p>اگر GitHub و Cloudflare از قبل تنظیم شده‌اند، مدیر می‌تواند بالای صفحه «Deploy به Cloudflare» را بزند. پیام موفقیت یعنی درخواست به GitHub فرستاده شده؛ برای دیدن نتیجهٔ نهایی باید GitHub → Actions را باز کند.</p>
+</article>
+</body>
+</html>

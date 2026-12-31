@@ -9,6 +9,8 @@ Agent Lab is a small, configurable AI-agent workbench. The UI is a single HTML f
 - Run prompt-based agents and sequential prompt workflows; inspect status, output, errors, and logs.
 - Publish agents to a small public directory, where visitors can leave a comment and an optional promotional link.
 - Schedule runs at a configurable interval using a once-per-minute Worker Cron Trigger.
+- View and stop schedules from the workspace.
+- Trigger the GitHub Actions deployment workflow from the app's Deploy button.
 - Connect one Telegram bot to an agent with a webhook protected by Telegram's secret-token header.
 - Download generated HTML output. Previews run in a sandboxed iframe.
 
@@ -30,7 +32,11 @@ Requirements: Node.js/npm and a Cloudflare account with Workers, D1, and Wrangle
 
 To deploy on each push to `main`, add GitHub repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. The included GitHub Actions workflow applies D1 migrations and deploys the Worker. Set `PROVIDER_HOST_ALLOWLIST` in `wrangler.toml` or the Cloudflare Worker settings before adding providers.
 
-The D1 database ID and secrets are intentionally not committed. Configure the `PROVIDER_HOST_ALLOWLIST` variable in Cloudflare or Wrangler for your deployment. Provider URLs must use HTTPS and match that exact allowlist.
+For the in-app Deploy button, configure `GITHUB_OWNER`, `GITHUB_REPO`, and `GITHUB_WORKFLOW_FILE` as Worker variables and add the `GITHUB_DEPLOY_TOKEN` Worker secret with repository Actions write permission. The button dispatches the configured workflow on `main`; check the GitHub Actions page for the final deployment result.
+
+Persian setup instructions are in [`README.fa.md`](README.fa.md). The deployed UI also includes a short end-user guide at `/guide.html`.
+
+The D1 database ID and secrets are intentionally not committed. Configure the listed Worker variables in Wrangler for your deployment. Provider URLs must use HTTPS and match the exact host allowlist.
 
 ## Configure a provider and agent
 

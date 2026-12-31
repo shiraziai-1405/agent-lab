@@ -15,7 +15,7 @@
 <main class="shell">
   <header class="top">
     <div class="brand"><div class="mark">A</div><div><h1>Agent Lab</h1><p>آزمایشگاه ساخت و اجرای ایجنت و ورک‌فلو</p></div></div>
-    <div class="top-right"><input id="adminToken" class="token" type="password" autocomplete="off" placeholder="توکن مدیریت (ADMIN_TOKEN)"><button id="saveToken">اتصال</button><span id="connection" class="fine">عمومی</span></div>
+    <div class="top-right"><input id="adminToken" class="token" type="password" autocomplete="off" placeholder="توکن مدیریت (ADMIN_TOKEN)"><button id="saveToken">اتصال</button><button id="deployButton" class="primary">Deploy به Cloudflare</button><span id="connection" class="fine">عمومی</span></div>
   </header>
   <nav class="nav" aria-label="بخش‌ها">
     <button data-target="workspace">فضای کار</button><button data-target="providers">Providerها</button><button data-target="agents">ایجنت‌ها</button><button data-target="community">انتشار و جامعه</button><button data-target="history">اجراها</button>
@@ -31,7 +31,8 @@
         <div class="toolbar" style="margin-top:12px"><button id="saveAgent" class="primary">ذخیره تعریف</button><span class="fine">secret در این فرم وارد نمی‌شود؛ فقط نام binding امن</span></div>
         <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
         <div class="grid2"><div><label for="selectedAgent">ایجنت</label><select id="selectedAgent"></select></div><div><label for="runInput">ورودی اجرا</label><input id="runInput" placeholder="درخواست یا ورودی"></div></div>
-        <div class="toolbar" style="margin-top:12px"><button id="runAgent" class="primary">اجرای ایجنت</button><button id="scheduleAgent">زمان‌بندی</button><span id="runStatus" class="status"></span></div>
+        <div class="toolbar" style="margin-top:12px"><button id="runAgent" class="primary">اجرای ایجنت</button><label class="fit" for="scheduleInterval">فاصله (دقیقه)</label><input id="scheduleInterval" class="fit" type="number" min="1" max="10080" value="60" style="width:105px"><button id="scheduleAgent">ثبت زمان‌بندی</button><span id="runStatus" class="status"></span></div>
+        <div id="scheduleList" style="margin-top:14px"></div>
       </article>
       <article class="card" id="providers">
         <h2>Providerهای مدل</h2><p class="sub">اتصال OpenAI-compatible. URL فقط در صورت HTTPS و تطبیق دقیق با allowlist سرور پذیرفته می‌شود.</p>
@@ -54,6 +55,7 @@
     </section>
     <aside class="stack">
       <article class="card" id="community"><h2>فهرست عمومی و نمونه‌ها</h2><p class="sub">ایجنت‌های منتشرشده، لینک تبلیغاتی و نظرهای کاربران.</p><div id="publicAgents"></div><h3 style="font-size:15px;margin-top:18px">نمونه خروجی HTML</h3><div id="samples"></div></article>
+      <article class="card" id="quickStart"><h2>شروع در چند دقیقه</h2><p class="sub">راهنمای ساده برای راه‌اندازی آزمایشگاه</p><ol style="padding-right:22px"><li>توکن مدیریت را از کسی که Worker را راه‌اندازی کرده بگیرید و بالا وارد کنید.</li><li>در بخش Providerها، نشانی سرویس مدل و نام secret را ثبت کنید.</li><li>یک فایل JSON/YAML/Markdown وارد کنید یا تعریف ایجنت را بنویسید.</li><li>ایجنت را ذخیره کنید، از فهرست انتخاب کنید و ورودی بدهید.</li><li>برای انتشار، دسترسی ایجنت را عمومی کنید؛ نمونهٔ اجرا را جداگانه منتشر کنید.</li><li>برای بروزرسانی Cloudflare، دکمهٔ Deploy را بزنید؛ تنظیم‌های GitHub باید قبلاً انجام شده باشد.</li></ol><p class="fine">دکمهٔ Deploy از GitHub Actions استفاده می‌کند و فقط وقتی فعال است که مدیر وارد شده و کلید GitHub روی Worker تنظیم باشد.</p><a href="guide.html" target="_blank" rel="noopener noreferrer">باز کردن آموزش ساده</a></article>
       <article class="card"><h2>تنظیمات اتصال</h2><p class="sub">توکن مدیریت فقط در همین مرورگر و به‌صورت session نگهداری می‌شود.</p><div class="notice">برای جلوگیری از افشای کلیدها، API key ارائه‌دهنده و توکن ربات هرگز به مرورگر فرستاده نمی‌شوند. استقرار عمومی بدون افزودن احراز هویت کاربران و محدودسازی نظرات توصیه نمی‌شود.</div><div id="notice" class="status" style="margin-top:12px"></div></article>
     </aside>
   </div>
@@ -63,7 +65,7 @@
 <script>
 (() => {
   const $ = (id) => document.getElementById(id);
-  const state = { token: sessionStorage.getItem("agentLabToken") || "", agents: [], providers: [], runs: [], selectedRun: null };
+  const state = { token: sessionStorage.getItem("agentLabToken") || "", agents: [], providers: [], runs: [], schedules: [], selectedRun: null };
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const toast = (message, error = false) => { const el = $("toast"); el.textContent = message; el.className = `toast${error ? " error" : ""}`; setTimeout(() => el.classList.add("hidden"), 3600); };
   async function api(path, options = {}, admin = false) {
@@ -191,10 +193,17 @@
   async function loadAdmin() {
     if (!state.token) { $("connection").textContent = "عمومی"; return; }
     try {
-      const [agents, providers, runs] = await Promise.all([api("/api/agents", {}, true), api("/api/providers", {}, true), api("/api/runs", {}, true)]);
-      state.agents = agents.agents; state.providers = providers.providers; state.runs = runs.runs;
-      renderAgents(); renderProviders(); renderRuns(); $("connection").textContent = "مدیریت متصل";
+      const [agents, providers, runs, schedules] = await Promise.all([api("/api/agents", {}, true), api("/api/providers", {}, true), api("/api/runs", {}, true), api("/api/schedules", {}, true)]);
+      state.agents = agents.agents; state.providers = providers.providers; state.runs = runs.runs; state.schedules = schedules.schedules;
+      renderAgents(); renderProviders(); renderRuns(); renderSchedules(); $("connection").textContent = "مدیریت متصل";
     } catch (error) { $("connection").textContent = "توکن نامعتبر"; $("notice").textContent = error.message; }
+  }
+  function renderSchedules() {
+    $("scheduleList").innerHTML = state.schedules.length ? `<h3 style="font-size:14px">زمان‌بندی‌ها</h3>${state.schedules.map((s) => `<div class="item"><div class="item-title"><strong>${esc(s.agent_name)}</strong><span class="badge ${s.enabled ? "public" : ""}">${s.enabled ? "فعال" : "متوقف"}</span></div><p>هر ${esc(s.interval_minutes)} دقیقه · اجرای بعدی: ${esc(new Date(s.next_run_at).toLocaleString())}</p>${s.enabled ? `<button data-stop-schedule="${esc(s.id)}">توقف</button>` : ""}</div>`).join("")}` : '<p class="fine">زمان‌بندی ثبت نشده است.</p>';
+    $("scheduleList").querySelectorAll("[data-stop-schedule]").forEach((button) => button.onclick = async () => {
+      try { await api(`/api/schedules/${encodeURIComponent(button.dataset.stopSchedule)}`, { method: "DELETE" }, true); toast("زمان‌بندی متوقف شد."); await loadAdmin(); }
+      catch (error) { toast(error.message, true); }
+    });
   }
   function renderRuns() {
     $("runList").innerHTML = state.runs.length ? state.runs.map((r) => {
@@ -262,10 +271,19 @@
   $("scheduleAgent").onclick = async () => {
     if (!requireAdmin()) return;
     const agentId = $("selectedAgent").value; if (!agentId) return toast("ابتدا ایجنت را انتخاب کنید.", true);
-    const intervalMinutes = Number(prompt("فاصله اجرا چند دقیقه باشد؟ (۱ تا ۱۰۰۸۰)", "60"));
-    if (!Number.isInteger(intervalMinutes)) return;
-    try { const result = await api(`/api/agents/${encodeURIComponent(agentId)}/schedule`, { method: "POST", body: JSON.stringify({ intervalMinutes, input: $("runInput").value || "Scheduled run" }) }, true); toast(`زمان‌بندی ثبت شد. اجرای بعدی: ${new Date(result.nextRunAt).toLocaleString()}`); }
+    const intervalMinutes = Number($("scheduleInterval").value);
+    if (!Number.isInteger(intervalMinutes) || intervalMinutes < 1 || intervalMinutes > 10080) return toast("فاصله باید بین ۱ تا ۱۰۰۸۰ دقیقه باشد.", true);
+    try { const result = await api(`/api/agents/${encodeURIComponent(agentId)}/schedule`, { method: "POST", body: JSON.stringify({ intervalMinutes, input: $("runInput").value || "Scheduled run" }) }, true); toast(`زمان‌بندی ثبت شد. اجرای بعدی: ${new Date(result.nextRunAt).toLocaleString()}`); await loadAdmin(); }
     catch (error) { toast(error.message, true); }
+  };
+  $("deployButton").onclick = async () => {
+    if (!requireAdmin()) return;
+    const button = $("deployButton"); button.disabled = true; button.textContent = "در حال ارسال درخواست…";
+    try {
+      const result = await api("/api/deploy", { method: "POST", body: "{}" }, true);
+      toast(`درخواست deploy برای ${result.workflow} روی شاخهٔ ${result.ref} به GitHub Actions فرستاده شد.`);
+    } catch (error) { toast(error.message, true); }
+    finally { button.disabled = false; button.textContent = "Deploy به Cloudflare"; }
   };
   $("downloadOutput").onclick = () => { if (!state.selectedRun?.output && !$("output").textContent) return toast("خروجی وجود ندارد.", true); downloadHtml(state.selectedRun?.output || $("output").textContent); };
   $("publishOutput").onclick = async () => {
