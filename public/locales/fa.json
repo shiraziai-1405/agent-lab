@@ -1,4 +1,18 @@
 {
   "direction": "rtl",
-  "translations": {}
+  "translations": {
+    "templateReady": "قالب «{name}» آماده شد؛ ذخیره‌اش کنید تا به فهرست ایجنت‌ها اضافه شود.",
+    "templateFriendlyTitle": "یار همه‌فن‌حریف",
+    "templateFriendlyDescription": "دستیار فارسی صمیمی برای پاسخ روشن، کوتاه و کاربردی.",
+    "templatePlanTitle": "ایده به برنامه",
+    "templatePlanDescription": "ایده را به هدف، گام‌های اجرایی و چک‌لیست تبدیل می‌کند.",
+    "templateEditorTitle": "ویرایشگر متن",
+    "templateEditorDescription": "متن را روان‌تر می‌کند و لحن درخواستی را نگه می‌دارد.",
+    "templateMeetingTitle": "خلاصه‌ساز جلسه",
+    "templateMeetingDescription": "یادداشت خام را به تصمیم‌ها، کارها و پرسش‌های باز می‌رساند.",
+    "templateResearchTitle": "گزارش‌ساز دو مرحله‌ای",
+    "templateResearchDescription": "موضوع را بخش‌بندی می‌کند، سپس خلاصه‌ای منظم می‌سازد.",
+    "templateContentTitle": "کارگاه محتوا",
+    "templateContentDescription": "از یک موضوع، پیش‌نویس و نسخهٔ آمادهٔ انتشار می‌سازد."
+  }
 }

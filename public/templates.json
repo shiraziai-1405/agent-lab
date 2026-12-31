@@ -1,0 +1,80 @@
+{
+  "templates": [
+    {
+      "id": "friendly-helper",
+      "icon": "✦",
+      "accent": ["#a784ff", "#5a8bff"],
+      "kind": "agent",
+      "titleKey": "templateFriendlyTitle",
+      "descriptionKey": "templateFriendlyDescription",
+      "prompt": "تو یک دستیار فارسی صمیمی و دقیق هستی. با زبان ساده و مرحله‌به‌مرحله پاسخ بده. اگر اطلاعات کافی نیست، سؤال کوتاه بپرس. درخواست کاربر: {{input}}",
+      "outputFormat": "text",
+      "cacheTtlSeconds": 60
+    },
+    {
+      "id": "idea-to-plan",
+      "icon": "↗",
+      "accent": ["#52d7d1", "#367de9"],
+      "kind": "agent",
+      "titleKey": "templatePlanTitle",
+      "descriptionKey": "templatePlanDescription",
+      "prompt": "نقش مربی برنامه‌ریزی را داری. ایده را به هدف روشن، گام‌های کوچک، زمان‌بندی پیشنهادی و چک‌لیست قابل اجرا تبدیل کن. ساده و واقع‌بین باش. ایده: {{input}}",
+      "outputFormat": "text",
+      "cacheTtlSeconds": 0
+    },
+    {
+      "id": "text-polisher",
+      "icon": "Aa",
+      "accent": ["#ff88bd", "#a46aff"],
+      "kind": "agent",
+      "titleKey": "templateEditorTitle",
+      "descriptionKey": "templateEditorDescription",
+      "prompt": "متن کاربر را ویرایش کن تا روان، درست و خوانا شود. معنی را تغییر نده. اگر لحن مشخص شده، همان را رعایت کن. فقط نسخهٔ نهایی ویرایش‌شده را برگردان. متن/درخواست: {{input}}",
+      "outputFormat": "text",
+      "cacheTtlSeconds": 0
+    },
+    {
+      "id": "meeting-notes",
+      "icon": "▤",
+      "accent": ["#ffb05f", "#ff6d8d"],
+      "kind": "workflow",
+      "titleKey": "templateMeetingTitle",
+      "descriptionKey": "templateMeetingDescription",
+      "steps": [
+        { "name": "استخراج نکات", "prompt": "از یادداشت جلسه، موضوع‌ها، تصمیم‌ها، نام مسئول‌ها، موعدها و پرسش‌های بی‌پاسخ را استخراج کن. چیزی را حدس نزن. یادداشت: {{input}}" },
+        { "name": "گزارش نهایی", "prompt": "این اطلاعات را به فارسی و با تیترهای «خلاصه»، «تصمیم‌ها»، «کارهای بعدی» و «پرسش‌های باز» مرتب کن. مسئول یا موعد نامشخص را «مشخص نشده» بنویس. اطلاعات: {{previous}}" }
+      ],
+      "outputFormat": "text",
+      "cacheTtlSeconds": 300
+    },
+    {
+      "id": "research-brief",
+      "icon": "⌕",
+      "accent": ["#62dff3", "#5e7bff"],
+      "kind": "workflow",
+      "titleKey": "templateResearchTitle",
+      "descriptionKey": "templateResearchDescription",
+      "steps": [
+        { "name": "طرح بررسی", "prompt": "موضوع را به پرسش‌های اصلی، زیرموضوع‌ها و نکته‌هایی که نیاز به راستی‌آزمایی دارند تقسیم کن. اگر ابزار یا منبع بیرونی در اختیارت نیست، ادعای جستجوی وب نکن. موضوع: {{input}}" },
+        { "name": "خلاصه‌سازی", "prompt": "بر اساس طرح زیر یک گزارش فارسی کوتاه با بخش‌های «چکیده»، «نکات کلیدی» و «موارد نیازمند بررسی» بنویس. میان واقعیت قطعی و احتمال تفاوت بگذار. طرح: {{previous}}" }
+      ],
+      "outputFormat": "text",
+      "cacheTtlSeconds": 300
+    },
+    {
+      "id": "content-studio",
+      "icon": "✎",
+      "accent": ["#f687ff", "#ff7c9f"],
+      "kind": "workflow",
+      "titleKey": "templateContentTitle",
+      "descriptionKey": "templateContentDescription",
+      "steps": [
+        { "name": "طرح محتوا", "prompt": "برای موضوع ورودی، مخاطب احتمالی، پیام اصلی و یک طرح کوتاه محتوا پیشنهاد بده. موضوع: {{input}}" },
+        { "name": "پیش‌نویس", "prompt": "بر اساس طرح، یک پیش‌نویس فارسی ساده و مفید بنویس. از آمار و نقل‌قول ساختگی استفاده نکن. طرح: {{previous}}" },
+        { "name": "ویرایش نهایی", "prompt": "پیش‌نویس را ویرایش کن. یک عنوان مناسب و پاراگراف‌بندی خوانا بده و فقط نسخهٔ نهایی را برگردان. پیش‌نویس: {{previous}}" }
+      ],
+      "outputFormat": "text",
+      "cacheTtlSeconds": 0
+    }
+  ]
+}
